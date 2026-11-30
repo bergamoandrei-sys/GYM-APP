@@ -291,6 +291,63 @@ th{border-bottom-color:var(--ctl)}
 .ayuda{margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);color:var(--fg);font-size:14px;line-height:1.45;font-weight:400;text-transform:none;letter-spacing:0}
 .ayuda[hidden]{display:none}
 
+
+/* ===== Semana › Resumen: 7 días a la vista ===== */
+.wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:4px}
+.dtile{appearance:none;font:inherit;color:var(--fg);background:var(--sunk);border:2px solid transparent;border-radius:10px;padding:7px 2px 6px;min-height:92px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-align:center;min-width:0}
+.dtile .dn{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase}
+.dtile .dd{font-size:17px;font-weight:700;line-height:1.1}
+.dtile .dr{font-size:11px;line-height:1.2;color:var(--muted);max-width:100%;overflow-wrap:anywhere;min-height:2.4em}
+.dtile .ds{font-size:11px}
+.dtile .di{font-size:13px;font-weight:700;height:16px}
+.dtile.ok{background:color-mix(in srgb,var(--ok) 16%,var(--surface))}.dtile.ok .di{color:var(--ok)}
+.dtile.bad .di{color:var(--bad)}
+.dtile.na{opacity:.7}
+.dtile.hoy{box-shadow:inset 0 -3px 0 var(--accent)}
+.dtile.sel{border-color:var(--accent)}
+.dtile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wkdet{margin-top:12px;padding:12px;border-radius:10px;background:var(--sunk);display:flex;flex-direction:column;gap:10px}
+.wkdet .gl{padding-block:4px;border-bottom:1px solid var(--line)}.wkdet .gl:last-child{border-bottom:0}
+.rirbox{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);margin:6px 0 10px}
+details.rs-comp>summary{list-style:none;cursor:pointer}
+details.rs-comp>summary::-webkit-details-marker{display:none}
+details.rs-comp>summary h3::after{content:" ▾";color:var(--muted);font-weight:400}
+details.rs-comp[open]>summary h3::after{content:" ▴"}
+@media (min-width:1024px){
+  #sem-resumen>.rs-dias{grid-column:1 / -1;grid-row:auto}
+  #sem-resumen>.rs-series,#sem-resumen>.rs-comp{grid-column:auto}
+  .wk7{gap:8px}.dtile{min-height:120px;padding:10px 4px}.dtile .dd{font-size:22px}.dtile .dr,.dtile .ds{font-size:13px}
+}
+
+/* ===== Entreno por series: RIR opcional y seguimiento ===== */
+details.rirdet{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+details.rirdet>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0;min-height:44px;display:flex;align-items:center;gap:6px}
+details.rirdet>summary::-webkit-details-marker{display:none}
+details.rirdet>summary::before{content:"▸";color:var(--accent);font-size:13px;width:12px}
+details.rirdet[open]>summary::before{content:"▾"}
+.segrow{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.segrow:last-child{border-bottom:0}
+
+/* ===== Programa por bloques ===== */
+.blkrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory}
+.blkcard{appearance:none;font:inherit;color:var(--fg);text-align:left;background:var(--sunk);border:2px solid transparent;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;cursor:pointer;scroll-snap-align:start;min-height:120px}
+.blkcard .bn{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase}
+.blkcard.pasado{opacity:.85}.blkcard.futuro{border-style:dashed;border-color:var(--line)}
+.blkcard.sel{border-color:var(--accent);border-style:solid;background:var(--accent-soft)}
+.blkcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#lp-det{margin-top:12px}#lp-det h4{margin:8px 0 0;font-size:14px}
+#lp-det tr.now td,#lp-det td.now{background:var(--accent-soft)}
+
+/* ===== Progreso: Panel y Datos ===== */
+.seg.seg4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.seg4 button{font-size:13px;padding:9px 2px}
+.datwrap{max-height:70vh;overflow:auto}
+table.dat{font-size:13px;white-space:nowrap}
+table.dat thead th{position:sticky;top:0;background:var(--surface);z-index:1}
+table.dat td:first-child,table.dat th:first-child{position:sticky;left:0;background:var(--surface);z-index:2}
+table.dat thead th:first-child{z-index:3}
+table.dat tbody tr:nth-child(even) td{background:var(--sunk)}
+table.dat tbody tr.click{cursor:pointer}
+table.dat tbody tr.click:hover td{background:var(--accent-soft)}
 </style>
 </head>
 <body>
@@ -350,8 +407,17 @@ th{border-bottom-color:var(--ctl)}
           <div class="field"><span class="lbl">¿Qué grupos musculares entrenaste?</span>
             <div class="chips" id="e-grupos"></div></div>
         </details>
-        <p class="note" id="e-rirnota" hidden>Marca el RIR de cada serie: cuántas repeticiones te quedaron en reserva (0 = al fallo). Al marcar una, se resalta la siguiente.</p>
+        <p class="note" id="e-rirnota" hidden>Anota cuántas series hiciste de cada grupo con − y +. El RIR por serie es opcional: ábrelo en cada grupo si quieres registrarlo.</p>
         <div id="e-series" class="stack"></div>
+        <div class="card" id="e-seg-card">
+          <div class="row sb"><h3>Seguimiento de ejercicios <span class="note">(opcional)</span></h3><button type="button" class="btn ghost small" id="seg-elegir" aria-expanded="false" aria-controls="seg-pick">Elegir</button></div>
+          <div id="seg-pick" class="stack tight" hidden>
+            <span class="note">Elige hasta 4 ejercicios principales para ver cómo progresan su carga y repeticiones. Va aparte de las series del entreno.</span>
+            <div class="chips" id="seg-chips"></div>
+            <div class="row"><input type="text" id="seg-otro" maxlength="60" placeholder="Otro ejercicio" style="flex:1"><button type="button" class="btn ghost small" id="seg-add">Agregar</button></div>
+          </div>
+          <div id="e-seg" class="stack tight"></div>
+        </div>
         <div class="card">
           <div class="field"><span class="lbl">Intensidad de la sesión (1-5)</span>
             <div class="chips" data-key="intensidad" data-single data-num>
@@ -375,6 +441,10 @@ th{border-bottom-color:var(--ctl)}
       <div class="card">
         <div class="field"><span class="lbl">¿Tomaste creatina?</span>
           <div class="chips" data-key="creatina" data-single data-bool>
+            <button class="chip" data-v="true">Sí</button><button class="chip" data-v="false">No</button>
+          </div></div>
+        <div class="field"><span class="lbl">¿Tomaste sol hoy?</span>
+          <div class="chips" data-key="sol" data-single data-bool>
             <button class="chip" data-v="true">Sí</button><button class="chip" data-v="false">No</button>
           </div></div>
       </div>
@@ -420,42 +490,50 @@ th{border-bottom-color:var(--ctl)}
     <div id="sem-resumen" class="stack">
       <p class="banner" id="res-meso"></p>
       <div class="card rs-dias">
-        <h3>¿Qué me toca?</h3>
-        <p class="note">Toca un día para registrarlo.</p>
-        <div id="res-dias"></div>
+        <h3>Tu semana</h3>
+        <div id="res-dias" class="wk7" role="list"></div>
+        <div id="res-det" class="wkdet"></div>
       </div>
       <div class="card rs-series">
-        <div class="row sb"><h3>Series de la semana <button class="q" type="button" data-ayuda="efectivas" aria-label="¿Qué significa series efectivas?" aria-expanded="false">?</button></h3><span id="res-series-pill"></span></div>
-        <p class="note">Series efectivas (RIR 0-3) contra la meta de esta semana del bloque.</p>
+        <div class="row sb"><h3>Objetivos de la semana <button class="q" type="button" data-ayuda="efectivas" aria-label="¿Qué significa series efectivas?" aria-expanded="false">?</button></h3><span id="res-series-pill"></span></div>
+        <p class="note">Series efectivas por grupo muscular contra la meta de esta semana del bloque.</p>
+        <div id="res-rir" class="rirbox"></div>
         <div id="res-series"></div>
       </div>
-      <div class="card rs-comp">
-        <div class="row sb"><h3>¿Cómo voy con mis compromisos?</h3><span id="sem-ppc"></span></div>
+      <details class="card rs-comp">
+        <summary class="row sb"><h3>Otros compromisos (hábitos)</h3><span id="sem-ppc"></span></summary>
         <p class="note" id="sem-prog-txt"></p>
         <div id="sem-prog"></div>
-      </div>
+      </details>
     </div>
 
     <!-- Ajustar plan -->
     <div id="sem-plan" class="stack" hidden>
       <div class="wizhead" hidden></div>
 
+      <div data-paso="1" class="card pl-series">
+        <div class="step"><span class="n">1</span><h2>Lo que pide el programa</h2></div>
+        <p class="banner" id="sem-meso"></p>
+        <p class="note">Series por grupo muscular que pide el bloque esta semana. Las fija el programa: tú solo eliges qué días entrenas y las series se reparten solas entre esos días.</p>
+        <div class="tablewrap"><table id="sem-series"></table></div>
+      </div>
       <div data-paso="1" class="card pl-modo">
-        <div class="step"><span class="n">1</span><h2>Modo de la semana</h2></div>
+        <h3>Tipo de semana</h3>
         <div class="chips" id="sem-modo" data-single data-req>
           <button class="chip" data-v="progresar">Progresar</button><button class="chip" data-v="mantener">Mantener</button><button class="chip" data-v="recuperar">Recuperar</button>
         </div>
         <p class="note" id="sem-modo-ayuda"></p>
       </div>
 
-      <div data-paso="1" class="card pl-restr">
+      <div data-paso="2" class="card pl-restr">
         <div class="step"><span class="n">2</span><h2>Restricciones</h2></div>
-        <p class="note">Lo que ya sabes que te va a complicar: una entrega, un viaje, un cumpleaños. Indica qué días y a qué le pega; la app te muestra el impacto en el calendario y en los compromisos.</p>
+        <p class="note">Primero lo que tienes bloqueado: días y horarios con trabajo, viajes o eventos. Así eliges los días de entreno con eso a la vista.</p>
         <div id="restr-list"></div>
         <details id="restr-form" class="inset"><summary>+ Agregar restricción</summary>
           <div class="field"><label for="restr-texto">¿Qué pasa?</label><input type="text" id="restr-texto" maxlength="100" placeholder="Ej.: entrega de proyecto"></div>
           <div class="field"><label for="restr-tipo">Tipo</label><select id="restr-tipo"><option>Trabajo/estudio</option><option>Social/evento</option><option>Salud/lesión</option><option>Viaje</option><option>Acceso a gimnasio</option><option>Otro</option></select></div>
           <div class="field"><span class="lbl">¿Qué días?</span><div class="chips" id="restr-dias"></div></div>
+          <div class="field"><label for="restr-hora">Horario bloqueado <span class="note">(opcional)</span></label><input type="text" id="restr-hora" maxlength="30" placeholder="Ej.: 09:00-18:00 o todo el día"></div>
           <div class="field"><span class="lbl">¿A qué le pega?</span><div class="chips" id="restr-afecta">
             <button class="chip" data-v="entreno">Entreno</button><button class="chip" data-v="sueno">Sueño</button><button class="chip" data-v="comida">Comida</button></div></div>
           <button class="btn" id="restr-add">Agregar restricción</button>
@@ -463,19 +541,13 @@ th{border-bottom-color:var(--ctl)}
       </div>
 
       <div data-paso="2" class="card pl-cal">
-        <div class="step"><span class="n">3</span><h2>Calendario de entrenos</h2></div>
-        <p class="note">Toca un día para elegir qué entrenas: una rutina (trae sus grupos y series) u "Otro" para armarlo a mano. Puedes ajustar grupos y series de cada día. Los compromisos se calculan solos.</p>
+        <div class="step"><span class="n">3</span><h2>Días y hora de entreno</h2></div>
+        <p class="note">Toca un día para marcarlo como entreno o descanso y ponerle hora. Las series del programa se reparten solas entre los días que elijas.</p>
         <div class="week" id="sem-cal"></div>
         <div id="cal-editor"></div>
         <div id="cal-conf" class="stack tight"></div>
       </div>
 
-      <div data-paso="2" class="card pl-series">
-        <h3>Series de la semana por grupo</h3>
-        <p class="banner" id="sem-meso"></p>
-        <p class="note">Meta del plan de hipertrofia para esta semana del mesociclo (ajustada al modo), lo que planificaste en el calendario y las series efectivas (RIR 0-3) que llevas. Al elegir Empuje o Tracción, las series de la semana se reparten solas entre esos días.</p>
-        <div class="tablewrap"><table id="sem-series"></table></div>
-      </div>
 
       <div data-paso="3" class="card pl-comp">
         <div class="step"><span class="n">4</span><h2>Compromisos</h2></div>
@@ -555,9 +627,10 @@ th{border-bottom-color:var(--ctl)}
 
   <!-- ================= EVOLUCIÓN ================= -->
   <section id="v-evo" class="stack" hidden>
-    <div class="row sb"><h2>Período</h2>
+    <div class="seg ev-full" id="evo-modo" role="group" aria-label="Panel o datos"><button data-v="panel" aria-pressed="true">Panel</button><button data-v="datos" aria-pressed="false">Datos</button></div>
+    <div class="row sb ev-full"><h2>Período</h2>
       <div class="chips" id="evo-n" data-single data-req data-num><button class="chip" data-v="4">4 sem</button><button class="chip" data-v="12" aria-pressed="true">12 sem</button><button class="chip" data-v="26">6 meses</button></div></div>
-    <div class="seg seg5 ev-full" id="evo-seg"><button data-v="resumen" aria-pressed="true">Resumen</button><button data-v="entreno" aria-pressed="false">Entreno</button><button data-v="habitos" aria-pressed="false">Hábitos</button><button data-v="mejora" aria-pressed="false">Mejora</button><button data-v="historial" aria-pressed="false">Historial</button></div>
+    <div class="seg seg4 ev-full" id="evo-seg"><button data-v="resumen" aria-pressed="true">Resumen</button><button data-v="entreno" aria-pressed="false">Entreno</button><button data-v="habitos" aria-pressed="false">Hábitos</button><button data-v="mejora" aria-pressed="false">Mejora</button></div>
     <div class="card ev-full" data-sub="resumen"><h3>Resumen del período</h3><p class="note" id="evo-rango"></p><div class="kpis" id="evo-kpis"></div></div>
     <div class="card" data-sub="resumen"><h3>Cumplimiento del plan (PPC) <button class="q" type="button" data-ayuda="ppc" aria-label="¿Qué significa PPC?" aria-expanded="false">?</button></h3><div id="ch-ppc"></div></div>
     <div class="card" data-sub="resumen"><h3>Entrenamientos por semana</h3><div id="ch-entr"></div></div>
@@ -576,7 +649,11 @@ th{border-bottom-color:var(--ctl)}
     <div class="card" data-sub="mejora"><h3>Causas de no cumplimiento <button class="q" type="button" data-ayuda="cnc" aria-label="¿Qué significa CNC?" aria-expanded="false">?</button></h3><div id="evo-pareto"></div></div>
     <div class="card" data-sub="entreno"><h3>Progreso de fuerza <button class="q" type="button" data-ayuda="1rm" aria-label="¿Qué significa 1RM?" aria-expanded="false">?</button></h3><div id="evo-fuerza"></div></div>
     <div class="card" data-sub="mejora"><h3>Prácticas probadas (PDCA) <button class="q" type="button" data-ayuda="pdca" aria-label="¿Qué significa PDCA?" aria-expanded="false">?</button></h3><div id="evo-pract"></div></div>
-    <div class="card ev-full" data-sub="historial"><h3>Historial de semanas</h3><p class="note">Toca una semana para abrir su cierre.</p><div class="tablewrap"><table id="evo-tabla"></table></div></div>
+    <div class="seg seg4 ev-full" id="dat-seg" hidden><button data-v="entrenos" aria-pressed="true">Entrenos</button><button data-v="habitos" aria-pressed="false">Hábitos</button><button data-v="semanas" aria-pressed="false">Semanas</button><button data-v="seguimiento" aria-pressed="false">Ejercicios</button></div>
+    <div class="card ev-full" data-dat="entrenos" hidden><h3>Entrenos registrados</h3><p class="note" id="dat-e-txt"></p><div class="tablewrap datwrap"><table class="dat" id="dat-e"></table></div></div>
+    <div class="card ev-full" data-dat="habitos" hidden><h3>Hábitos registrados</h3><p class="note" id="dat-h-txt"></p><div class="tablewrap datwrap"><table class="dat" id="dat-h"></table></div></div>
+    <div class="card ev-full" data-dat="seguimiento" hidden><h3>Seguimiento de ejercicios</h3><p class="note" id="dat-s-txt"></p><div class="tablewrap datwrap"><table class="dat" id="dat-s"></table></div></div>
+    <div class="card ev-full" data-dat="semanas" hidden><h3>Semanas</h3><p class="note">Toca una semana para abrir su cierre.</p><div class="tablewrap datwrap"><table class="dat" id="evo-tabla"></table></div></div>
   </section>
 
   <!-- ================= PLAN (largo plazo) ================= -->
@@ -585,15 +662,12 @@ th{border-bottom-color:var(--ctl)}
     <div class="seg ev-full" id="lp-seg"><button data-v="plan" aria-pressed="true">Mi plan</button><button data-v="biblio" aria-pressed="false">Biblioteca</button></div>
     <div class="card ev-full" data-sub="plan">
       <h3>Cómo funciona el plan</h3>
-      <p>Hipertrofia basada en evidencia, organizada en <b>bloques de trabajo</b> (mesociclos) de 5 semanas: 4 de carga, donde las series de foco suben y el RIR baja, y 1 de descarga con la mitad de las series. El plan se fija <b>por grupo muscular</b>: cada día eliges el ejercicio y registras series y RIR de cada serie.</p>
+      <p>Hipertrofia basada en evidencia, organizada en <b>bloques de trabajo</b> (mesociclos) de 5 semanas: 4 de carga, donde las series de foco suben y el RIR baja, y 1 de descarga con la mitad de las series. El plan se fija <b>por grupo muscular</b>: cada día registras cuántas series hiciste de cada grupo (el RIR es opcional).</p>
       <p class="note">Doble progresión: cuando llegas al tope del rango de reps en todas las series con el RIR de la semana, la vez siguiente le subes la dificultad. Sin pierna hasta que lo autorice el médico.</p>
     </div>
-    <div class="card ev-full" data-sub="plan"><h3>Bloques de trabajo <button class="q" type="button" data-ayuda="meso" aria-label="¿Qué significa bloque o mesociclo?" aria-expanded="false">?</button></h3><p class="note">Lo que ya hiciste, el bloque en curso y lo que viene. Toca una semana para abrirla.</p><div id="lp-bloques" class="stack"></div></div>
-    <div class="card ev-full" data-sub="plan"><h3>Series semanales por grupo en cada bloque</h3><p class="note" id="rut-meso-txt"></p>
-      <div class="tablewrap"><table id="rut-meso"></table></div></div>
+    <div class="card ev-full" data-sub="plan"><h3>Bloques de trabajo <button class="q" type="button" data-ayuda="meso" aria-label="¿Qué significa bloque o mesociclo?" aria-expanded="false">?</button></h3><p class="note">Toca un bloque para ver sus semanas.</p><div id="lp-bloques" class="blkrow" role="list"></div><div id="lp-det" class="stack"></div></div>
     <div class="card" data-sub="biblio"><h3>Lo que dice la ciencia</h3><p class="note">Por qué el plan tiene estos números. Fuente: anexo 09 del proyecto.</p><div id="lp-ciencia"></div></div>
     <div class="card" data-sub="biblio"><h3>Señales para ajustar</h3><div class="tablewrap"><table id="lp-senales"></table></div></div>
-    <div class="card ev-full" data-sub="biblio"><h3>Menú de ejercicios con tu equipo</h3><p class="note">Elige 1 o 2 por grupo cada día. El progreso se compara siempre con el mismo ejercicio.</p><div id="rut-menu"></div></div>
   </section>
 
   <!-- ================= AJUSTES ================= -->
@@ -745,6 +819,13 @@ const EJERCICIOS={
   "Pecho/tríceps":{op:["Fondos","Flexiones normales o cerradas","Extensión de tríceps sobre la cabeza en polea","Pushdown en polea"],cuidado:"Los fondos profundos cargan la parte delantera del hombro: corta el rango si molesta."},
   "Bíceps":{op:["Curl con mancuerna","Curl inclinado o con el brazo atrás","Curl en polea"],cuidado:""}
 };
+// Bloques del programa (5 semanas cada uno: 4 de carga + 1 de descarga; la evidencia apoya 4-6 semanas).
+// extraFoco: series que se suman cada semana de carga a las zonas de foco. rir/rirMax: si faltan, se usan los de MESO.
+const BLOQUES=[
+  {nombre:"Adaptación",objetivo:"Acostumbrarte al plan por grupo muscular y a registrar series efectivas.",extraFoco:0},
+  {nombre:"Aumento de volumen",objetivo:"Más estímulo donde quieres crecer: +2 series por semana en pecho superior, hombro lateral y abdomen.",extraFoco:2},
+  {nombre:"Intensificación",objetivo:"Mismo volumen del bloque 2, pero más cerca del fallo en cada semana.",extraFoco:2,rir:["2","1","0-1","0-1","3-4"],rirMax:[2,1,1,1,4]}
+];
 // RIR: 0 = al fallo, 4 = cuatro o más en reserva. Las series con RIR 0-3 son "efectivas".
 const RIR_OPC=[[0,"0"],[1,"1"],[2,"2"],[3,"3"],[4,"4+"]];
 // Registros antiguos: cómo traducir nombres de músculos que ya no están en GRUPOS.
@@ -1042,10 +1123,16 @@ function planFromModo(m,modo){const p={};weekDays(m).forEach(f=>p[f]="descanso")
 // ---------- Mesociclo (plan por grupo muscular, js/reglas.js → MESO) ----------
 const efectiva=r=>r==null||r<=3;
 function mesoPos(m){const ini=monday(cfg.mesoInicio||MESO.inicio);const n=Math.round((pd(m)-pd(ini))/(7*864e5));if(n<0)return null;const L=MESO.nombres.length;return{i:n%L,meso:Math.floor(n/L)+1}}
-function metasIdx(i,modo){const fac=FACTOR_MODO[modo||"progresar"]??1,o={};Object.entries(MESO.metas).forEach(([g,a])=>{const v=Math.round(a[i]*fac);if(v>0)o[g]=v});return o}
-function metasSemana(m,modo){const p=mesoPos(m);return p?metasIdx(p.i,modo):null}
+// Bloque n (1, 2, 3…): después del último se repite el último.
+const bloqueN=n=>BLOQUES[Math.min(Math.max(n,1),BLOQUES.length)-1];
+const rirSem=p=>((bloqueN(p.meso).rir)||MESO.rir)[p.i];
+const rirCorto=t=>/aislamiento/.test(t)?"0-1 / 1":t;
+const rirMaxSem=p=>((bloqueN(p.meso).rirMax)||MESO.rirMax)[p.i];
+function metasIdx(i,modo,meso){const fac=FACTOR_MODO[modo||"progresar"]??1,ex=i<4?(bloqueN(meso||1).extraFoco||0):0,o={};
+  Object.entries(MESO.metas).forEach(([g,a])=>{const v=Math.round((a[i]+(FOCOS.includes(g)?ex:0))*fac);if(v>0)o[g]=v});return o}
+function metasSemana(m,modo){const p=mesoPos(m);return p?metasIdx(p.i,modo,p.meso):null}
 const metasPlan=(m,modo)=>metasSemana(m,modo)||metasIdx(0,modo);
-function mesoTxt(m){const p=mesoPos(m);return p?`Mesociclo ${p.meso} · ${MESO.nombres[p.i]} · RIR objetivo ${MESO.rir[p.i]}`:"Antes del mesociclo (empieza el "+shortDate(monday(cfg.mesoInicio||MESO.inicio))+")"}
+function mesoTxt(m){const p=mesoPos(m);return p?`Bloque ${p.meso} · ${bloqueN(p.meso).nombre} · ${MESO.nombres[p.i]} · RIR objetivo ${rirSem(p)}`:"Antes del mesociclo (empieza el "+shortDate(monday(cfg.mesoInicio||MESO.inicio))+")"}
 // Reparte las series de la semana entre los días de empuje / tracción planificados.
 function repartoSemana(s){const fs=Object.keys(s.plan).sort(),m=s.inicio||monday(fs[0]),met=metasPlan(m,s.modo);
   const dd=fs.filter(f=>TIPO_RUTINA[s.plan[f]]),out={};dd.forEach(f=>out[f]=[]);
@@ -1104,13 +1191,46 @@ function salirSesion(){if(!document.body.classList.contains("sesion")){$("#hoy-e
   document.body.classList.remove("sesion");$("#hoy-entreno").hidden=true;window.scrollTo(0,0);if(curView()==="hoy")renderAhora(curFecha,dias[curFecha]||{})}
 $("#ses-cerrar").addEventListener("click",()=>{salirSesion();if(dirty.entreno)toast("Entreno guardado como borrador")});
 // Resalta la siguiente serie sin RIR y la acerca a la vista.
-function marcarSiguiente(mover){const rows=$$("#e-series .serie");rows.forEach(r=>r.classList.remove("next"));
+function marcarSiguiente(mover){const rows=$$("#e-series .serie").filter(r=>r.offsetParent!==null);$$("#e-series .serie.next").forEach(r=>r.classList.remove("next"));rows.forEach(r=>r.classList.remove("next"));
   const n=rows.find(r=>!r.querySelector('.chip[aria-pressed="true"]'));if(!n)return;n.classList.add("next");
   if(mover){const rc=n.getBoundingClientRect(),lim=innerHeight-150;if(rc.bottom>lim||rc.top<80)window.scrollBy({top:rc.top-innerHeight/2,behavior:"smooth"})}}
 // Lo último que hiciste en un grupo (para recordar ejercicio y carga, sin guardarlo solo).
 function ultimoEj(g,f){const fs=Object.keys(dias).filter(x=>x<f).sort().reverse();for(const x of fs){const it=seriesDe(dias[x]).find(y=>y.g===g&&y.ej);if(it)return{...it,f:x}}return null}
 $("#hoy-seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setHoyTab(b.dataset.v)});
 function syncHoyVis(){$("#entreno-detalle").hidden=getChips(hg("entreno"))!=="si";$("#comida-razon").hidden=getChips(hg("comioBien"))!==false}
+
+// ---- Seguimiento de ejercicios principales (opcional, aparte de las series) ----
+// La lista elegida vive en config/actual.seguimiento; lo anotado cada día, en dias.seguimiento [{ej,g,kg,reps}].
+const CLASICOS=[["Elevaciones laterales","Hombro lateral"],["Press inclinado con mancuerna","Pecho superior"],["Press en polea de abajo hacia arriba","Pecho superior"],["Flexiones con pies elevados","Pecho superior"],["Dominadas","Espalda"],["Remo con mancuerna","Espalda"],["Fondos","Pecho/tríceps"],["Curl con mancuerna","Bíceps"],["Face pull","Hombro posterior"],["Crunch en polea","Abdomen"]];
+const SEG_MAX=4;let seg={};
+const segLista=()=>Array.isArray(cfg.seguimiento)?cfg.seguimiento:[];
+const segGrupo=ej=>(CLASICOS.find(c=>c[0]===ej)||[])[1]||null;
+function ultimoSeg(ej,f){const k=ej.trim().toLowerCase();const fs=Object.keys(dias).filter(x=>x<f).sort().reverse();
+  for(const x of fs){const d=dias[x];const it=(d.seguimiento||[]).find(y=>y.ej.trim().toLowerCase()===k)||seriesDe(d).find(y=>y.ej&&y.ej.trim().toLowerCase()===k&&y.reps);if(it)return{kg:it.kg,reps:it.reps,f:x}}return null}
+function renderSeg(){const L=segLista(),cont=$("#e-seg");if(!cont)return;
+  const todos=[...CLASICOS.map(c=>c[0]),...L.filter(e=>!segGrupo(e))];$("#seg-chips").innerHTML=chipsHTML(todos.map(e=>[e,e]),L);
+  cont.innerHTML=L.length?L.map((ej,i)=>{const u=ultimoSeg(ej,curFecha),v=seg[ej]||{};
+    return `<div class="segrow"><div class="row sb"><b>${esc(ej)}</b><span class="note">${u?"La última vez ("+shortDate(u.f)+"): "+(u.kg>0?fmt(u.kg,u.kg%1?1:0)+" kg × ":"")+u.reps+" reps":"Primera vez"}</span></div>
+      <div class="grid2"><div class="field"><label for="sg-kg-${i}">Carga (kg, 0 = peso corporal)</label><input type="number" id="sg-kg-${i}" data-sg="${i}:kg" inputmode="decimal" step="0.5" min="0" value="${v.kg??""}"></div>
+      <div class="field"><label for="sg-rp-${i}">Repeticiones (mejor serie)</label><input type="number" id="sg-rp-${i}" data-sg="${i}:reps" inputmode="numeric" step="1" min="1" value="${v.reps??""}"></div></div></div>`}).join("")
+    :'<p class="note">Elige 1 o 2 ejercicios principales (por ejemplo, elevaciones laterales o press inclinado) para seguir su progreso.</p>'}
+$("#e-seg").addEventListener("input",e=>{const k=e.target.dataset.sg;if(!k)return;const [i,c]=k.split(":"),ej=segLista()[+i];if(!ej)return;
+  const v=parseFloat(String(e.target.value).replace(",","."));seg[ej]={...(seg[ej]||{}),[c]:isNaN(v)?null:v}});
+// Valida y arma lo que se guarda: solo los ejercicios con repeticiones anotadas.
+function segRegistro(){const lista=[];for(const ej of segLista()){const v=seg[ej];if(!v||(v.reps==null&&v.kg==null))continue;
+    if(!(v.reps>=1&&Number.isInteger(v.reps)))return{error:`Seguimiento: anota las repeticiones de ${ej} (número entero).`};
+    if(v.kg!=null&&v.kg<0)return{error:`Seguimiento: la carga de ${ej} no puede ser negativa.`};
+    lista.push({ej,g:segGrupo(ej),kg:v.kg??0,reps:v.reps})}return{lista}}
+// La lista de ejercicios a seguir se guarda en Supabase (config) solo cuando Supabase lo confirma.
+async function guardarSegLista(nueva){if(!db){toast("Sin conexión con la base de datos");renderSeg();return}
+  const c={...cfg,seguimiento:nueva};try{await db.doc("config/actual").set(c);cfg=c;renderSeg();toast("Ejercicios de seguimiento guardados")}
+  catch(e){toast("No se pudo guardar la lista. Revisa tu conexión.");renderSeg()}}
+$("#seg-elegir").addEventListener("click",()=>{const pk=$("#seg-pick");pk.hidden=!pk.hidden;$("#seg-elegir").setAttribute("aria-expanded",String(!pk.hidden));$("#seg-elegir").textContent=pk.hidden?"Elegir":"Listo"});
+$("#seg-chips").addEventListener("chipchange",e=>{e.stopPropagation();const sel=getChips($("#seg-chips"));
+  if(sel.length>SEG_MAX){toast("Máximo "+SEG_MAX+" ejercicios");renderSeg();return}guardarSegLista(sel)});
+$("#seg-add").addEventListener("click",()=>{const v=$("#seg-otro").value.trim().slice(0,60);if(!v)return;const L=segLista();
+  if(L.some(x=>x.toLowerCase()===v.toLowerCase())){toast("Ya está en la lista");return}if(L.length>=SEG_MAX){toast("Máximo "+SEG_MAX+" ejercicios");return}
+  $("#seg-otro").value="";guardarSegLista([...L,v])});
 
 // ---- Grupos, series y RIR ----
 const conRir=()=>grupos.some(x=>x.rir.some(r=>r!=null));
@@ -1122,21 +1242,18 @@ function renderGrupos(){const sel=grupos.map(x=>x.g),extra=sel.filter(g=>!GRUPOS
   $("#e-grupos").innerHTML=chipsHTML([...GRUPOS,...extra].map(g=>[g,g]),sel);
   const m=monday(curFecha),met=metasSemana(m,(semanas[m]||{}).modo)||{},pos=mesoPos(m);
   const metaTxt=x=>{const mt=met[x.g],hecho=llevasSemana(x.g)+x.rir.filter(efectiva).length,ps=[];
-    if(mt)ps.push(`Meta de la semana: ${mt} series · con hoy llevas ${hecho}`);if(MESO.reps[x.g])ps.push("reps "+MESO.reps[x.g]);if(pos)ps.push("RIR objetivo "+MESO.rir[pos.i]);
+    if(mt)ps.push(`Meta de la semana: ${mt} series · con hoy llevas ${hecho}`);if(MESO.reps[x.g])ps.push("reps "+MESO.reps[x.g]);if(pos)ps.push("RIR objetivo "+rirSem(pos));
     return ps.length?`<span class="note">${esc(ps.join(" · "))}</span>`:""};
-  const ejTxt=(x,i)=>{const E=EJERCICIOS[x.g],u=ultimoEj(x.g,curFecha);return `<div class="inset ejbox"><span class="lbl">Ejercicio y carga de la 1.ª serie <span class="note">(para ver tu progreso de fuerza)</span></span>
-    ${u?`<div class="row sb"><span class="note">La última vez (${shortDate(u.f)}): ${esc(u.ej)}${u.kg!=null?" · "+fmt(u.kg,u.kg%1?1:0)+" kg":""}${u.reps?" × "+u.reps:""}</span>${x.ej?"":`<button type="button" class="btn ghost small" data-usar="${i}">Mismo ejercicio</button>`}</div>`:""}
-    <div class="field"><label for="ej-${i}">Ejercicio</label><input type="text" id="ej-${i}" data-f="${i}:ej" maxlength="60" list="dl-${i}" value="${esc(x.ej||"")}" placeholder="${E?esc(E.op[0]):"Ej.: curl con mancuerna"}">${E?`<datalist id="dl-${i}">${E.op.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>`:""}</div>
-    <div class="grid2"><div class="field"><label for="kg-${i}">Carga (kg, 0 = peso corporal)</label><input type="number" id="kg-${i}" data-f="${i}:kg" inputmode="decimal" step="0.5" min="0" value="${x.kg??""}"></div><div class="field"><label for="rp-${i}">Repeticiones</label><input type="number" id="rp-${i}" data-f="${i}:reps" inputmode="numeric" step="1" min="1" value="${x.reps??""}"></div></div>${E&&E.cuidado?`<span class="note">${esc(E.cuidado)}</span>`:""}</div>`};
   $("#e-series").innerHTML=grupos.map((x,i)=>`<div class="card"><div class="row sb"><h3>${esc(x.g)}</h3><div class="stepper"><button class="btn ghost small" data-ser="${i}" data-d="-1" aria-label="Menos series de ${esc(x.g)}">−</button><output class="mono" style="font-size:17px;min-width:84px">${x.rir.length} ${x.rir.length===1?"serie":"series"}</output><button class="btn ghost small" data-ser="${i}" data-d="1" aria-label="Más series de ${esc(x.g)}">+</button></div></div>`+
-    metaTxt(x)+ejTxt(x,i)+(x.rir.length?x.rir.map((r,j)=>`<div class="serie"><span class="s mono">S${j+1}</span><div class="chips rirg" data-rir="${i}:${j}" data-single data-num role="group" aria-label="RIR de la serie ${j+1} de ${esc(x.g)}">${chipsHTML(RIR_OPC,r)}</div></div>`).join(""):'<span class="note">Suma series con +.</span>')+`</div>`).join("");
-  $("#e-rirnota").hidden=!grupos.length;resumenEntreno();marcarSiguiente()}
-$("#e-series").addEventListener("click",e=>{const b=e.target.closest("[data-usar]");if(!b)return;const x=grupos[+b.dataset.usar],u=x&&ultimoEj(x.g,curFecha);if(!u)return;
-  x.ej=u.ej;hoyDirty=true;renderGrupos();setTimeout(()=>marcarCambio("entreno"),0);const k=$("#kg-"+b.dataset.usar);if(k)k.focus()});
+    metaTxt(x)+(x.rir.length?`<details class="rirdet" data-g="${esc(x.g)}"${rirAbierto.has(x.g)||x.rir.some(v=>v!=null)?" open":""}><summary>RIR por serie <span class="note">(opcional${x.rir.some(v=>v!=null)?" · "+x.rir.filter(v=>v!=null).length+" de "+x.rir.length:""})</span></summary>`+x.rir.map((r,j)=>`<div class="serie"><span class="s mono">S${j+1}</span><div class="chips rirg" data-rir="${i}:${j}" data-single data-num role="group" aria-label="RIR de la serie ${j+1} de ${esc(x.g)}">${chipsHTML(RIR_OPC,r)}</div></div>`).join("")+`</details>`:'<span class="note">Suma series con +.</span>')+`</div>`).join("");
+  $("#e-rirnota").hidden=!grupos.length;resumenEntreno();marcarSiguiente();renderSeg()}
+// Recuerda qué grupos tienen abierto el RIR mientras anotas.
+const rirAbierto=new Set();
+$("#e-series").addEventListener("toggle",e=>{const d=e.target.closest&&e.target.closest("details.rirdet");if(!d)return;if(d.open)rirAbierto.add(d.dataset.g);else rirAbierto.delete(d.dataset.g);marcarSiguiente()},true);
 function resumenEntreno(){const all=grupos.flatMap(x=>x.rir),rated=all.filter(r=>r!=null),sin=all.length-rated.length,pos=mesoPos(monday(curFecha));
-  const pr=$("#ses-prog");if(pr){const e=getChips(hg("entreno"));pr.hidden=e!=="si"||!all.length;pr.innerHTML=`<div class="row sb"><span><b>${rated.length} de ${all.length}</b> series con RIR</span>${pos&&pos.i<5?`<span class="note">RIR objetivo ${esc(MESO.rir[pos.i])}</span>`:""}</div><div class="bar"><i style="width:${all.length?rated.length/all.length*100:0}%;background:var(--accent)"></i></div>`}
-  const lejos=pos&&pos.i<4?rated.filter(r=>r>MESO.rirMax[pos.i]).length:0;
-  $("#e-resumen").innerHTML=all.length?`Total: <b>${all.length}</b> series en ${grupos.length} grupo(s), <b>${all.filter(efectiva).length}</b> efectivas (RIR 0-3)`+(rated.length?` · RIR promedio <b>${fmt(avg(rated))}</b>`:"")+(lejos?` · <span style="color:var(--warn)">${lejos} más lejos del fallo que el RIR objetivo</span>`:"")+(sin?` · <span style="color:var(--warn)">${sin} sin RIR</span>`:""):"Marca los grupos que entrenaste."}
+  const pr=$("#ses-prog");if(pr){const e=getChips(hg("entreno"));pr.hidden=e!=="si"||!all.length;pr.innerHTML=`<div class="row sb"><span><b>${all.length}</b> series en ${grupos.length} grupo(s)</span>${rated.length?`<span class="note">${rated.length} con RIR</span>`:pos&&pos.i<5?`<span class="note">RIR objetivo ${esc(rirSem(pos))}</span>`:""}</div>`}
+  const lejos=pos&&pos.i<4?rated.filter(r=>r>rirMaxSem(pos)).length:0;
+  $("#e-resumen").innerHTML=all.length?`Total: <b>${all.length}</b> series en ${grupos.length} grupo(s), <b>${all.filter(efectiva).length}</b> efectivas`+(rated.length?` · RIR promedio <b>${fmt(avg(rated))}</b>`:"")+(lejos?` · <span style="color:var(--warn)">${lejos} más lejos del fallo que el RIR objetivo</span>`:""):"Marca los grupos que entrenaste."}
 $("#e-series").addEventListener("input",e=>{const k=e.target.dataset.f;if(!k)return;const [i,c]=k.split(":");const x=grupos[+i];if(!x)return;hoyDirty=true;
   if(c==="ej")x.ej=e.target.value.slice(0,60);else{const v=parseFloat(String(e.target.value).replace(",","."));x[c]=isNaN(v)?null:v}});
 $("#e-series").addEventListener("click",e=>{const b=e.target.closest("[data-ser]");if(!b)return;const x=grupos[+b.dataset.ser];if(!x)return;
@@ -1179,11 +1296,11 @@ function renderAhora(f,d){const t=today(),m=monday(f),s=semanas[m],r=s&&s.plan?s
   const nSer=seriesDe(d).reduce((a,x)=>a+(x.rir||[]).length,0),nEf=seriesDe(d).reduce((a,x)=>a+(x.rir||[]).filter(efectiva).length,0);
   let eb,big,det="",btns="",cls="";
   if(regE(d)&&regH(d)){cls=" done";eb="Día completo";big=d.entreno==="si"?(d.rutina||"Entreno")+" ✓":d.entreno==="descanso"?"Descanso ✓":"Registrado ✓";
-    det=d.entreno==="si"?`${nSer} series, ${nEf} efectivas. Hábitos anotados.`:"Entreno y hábitos anotados.";btns=`<button class="btn ghost" data-ahora="ver-e">Ver o editar</button>`}
+    det=d.entreno==="si"?`${nSer} series, ${nEf} efectivas. Hábitos anotados.`:"Entreno y hábitos anotados.";btns=`<button class="btn ghost" data-ahora="ver-e">Editar entreno</button>`}
   else if(borradorGet("entreno",f)&&!regE(d)){eb="Entreno sin terminar";big=getChips(hg("rutina"))||(r&&r!=="descanso"?r:"Entreno");det="Lo que anotaste quedó como borrador.";
     btns=`<button class="btn" data-ahora="continuar">Continuar registro</button><button class="btn ghost" data-descartar="entreno">Descartar</button>`}
   else if(regE(d)){cls=" done";eb="Entreno anotado";big=d.entreno==="si"?(d.rutina||"Entreno")+" ✓":d.entreno==="descanso"?"Descanso ✓":"No entrenaste";
-    det=d.entreno==="si"?`${nSer} series, ${nEf} efectivas. Siguiente paso: tus hábitos.`:"Siguiente paso: tus hábitos.";btns=`<button class="btn" data-ahora="habitos">Anotar hábitos</button>`}
+    det=d.entreno==="si"?`${nSer} series, ${nEf} efectivas. Siguiente paso: tus hábitos.`:"Siguiente paso: tus hábitos.";btns=`<button class="btn" data-ahora="habitos">Anotar hábitos</button><button class="btn ghost" data-ahora="ver-e">Editar entreno</button>`}
   else if(!s){eb=pasado?"Sin plan esa semana":"Sin plan esta semana";big="Planifica la semana";det="5 minutos: modo, calendario y compromisos. También puedes registrar sin plan.";
     btns=`<button class="btn" data-ahora="planificar">Planificar semana</button><button class="btn ghost" data-ahora="entreno">Registrar entreno</button>`}
   else if(r&&r!=="descanso"){eb=pasado?"Ese día tocaba":"Hoy toca";big=r;det=pg.length?pg.map(x=>x.g+" "+x.series).join(" · ")+` = <b>${pg.reduce((a,x)=>a+x.series,0)} series</b>`:"";
@@ -1208,6 +1325,7 @@ const regE=d=>!!d&&d.entreno!=null;
 const regH=d=>!!d&&(!!d.regH||(!d.regE&&d.sueno!=null));
 function loadDia(f){curFecha=f;hoyDirty=false;$("#f-fecha").value=f;$("#f-fecha").max=today();const d=dias[f]||{};
   $$("#v-hoy .chips[data-key]").forEach(g=>setChips(g,d[g.dataset.key]??(g.hasAttribute("data-single")?null:[])));
+  seg={};(d.seguimiento||[]).forEach(x=>seg[x.ej]={kg:x.kg,reps:x.reps});
   grupos=Array.isArray(d.grupos)?clone(d.grupos):legacyGrupos(d);renderGrupos();
   setSueno(d.sueno??7);$("#f-nota").value=d.nota??"";
   const t=today();$("#hoy-titulo").textContent=(f===t?"Hoy, ":f===addDays(t,-1)?"Ayer, ":"")+DNL[di(f)]+" "+shortDate(f);
@@ -1233,11 +1351,12 @@ $("#btn-guardar-entreno").addEventListener("click",()=>{
   let sin=0;
   if(rec.entreno==="si"){if(!grupos.length){mostrarError("entreno","Marca al menos un grupo muscular.");return}
     rec.grupos=clone(grupos).filter(x=>x.rir.length);if(!rec.grupos.length){mostrarError("entreno","Anota cuántas series hiciste.");return}
-    rec.foco=FOCOS.filter(z=>rec.grupos.some(x=>x.g===z));sin=rec.grupos.reduce((a,x)=>a+x.rir.filter(r=>r==null).length,0)}
-  else{rec.rutina=null;rec.grupos=[];rec.foco=[];rec.intensidad=null}
+    rec.foco=FOCOS.filter(z=>rec.grupos.some(x=>x.g===z));sin=rec.grupos.reduce((a,x)=>a+x.rir.filter(r=>r==null).length,0);
+    const sg=segRegistro();if(sg.error){mostrarError("entreno",sg.error);return}rec.seguimiento=sg.lista}
+  else{rec.rutina=null;rec.grupos=[];rec.foco=[];rec.intensidad=null;rec.seguimiento=[]}
   delete rec.musculos;delete rec.volumen;
   rec.regE=new Date().toISOString();rec.ts=rec.regE;
-  saveDia(rec,sin?`Entreno guardado (${sin} serie(s) sin RIR)`:"Entreno guardado",$("#btn-guardar-entreno"),"entreno")});
+  saveDia(rec,"Entreno guardado",$("#btn-guardar-entreno"),"entreno")});
 $("#btn-guardar-habitos").addEventListener("click",()=>{
   const rec={...clone(dias[curFecha]||{}),fecha:curFecha};secGroups("habitos").forEach(g=>rec[g.dataset.key]=getChips(g));
   if(rec.comioBien!==false)rec.razonComida=[];
@@ -1253,7 +1372,7 @@ const dirty={entreno:false,habitos:false};
 function borradorGet(sec,f){try{return JSON.parse(lsGet(BKEY(sec,f))||"null")}catch(e){return null}}
 function borradorDel(sec,f){try{LS&&LS.removeItem(BKEY(sec,f))}catch(e){}dirty[sec]=false;hoyDirty=dirty.entreno||dirty.habitos}
 function borradorSnap(sec){const o={ts:new Date().toISOString(),form:{}};secGroups(sec).forEach(g=>o.form[g.dataset.key]=getChips(g));
-  if(sec==="entreno")o.grupos=clone(grupos);
+  if(sec==="entreno"){o.grupos=clone(grupos);o.seg=clone(seg)}
   else{o.sueno=sueno;o.nota=$("#f-nota").value;o.acciones={};$$("#hoy-acc .chips[data-acc]").forEach(g=>{const v=getChips(g);if(v!=null)o.acciones[g.dataset.acc]=v})}
   return o}
 function marcarCambio(sec){dirty[sec]=true;hoyDirty=true;lsSet(BKEY(sec,curFecha),JSON.stringify(borradorSnap(sec)));
@@ -1261,12 +1380,12 @@ function marcarCambio(sec){dirty[sec]=true;hoyDirty=true;lsSet(BKEY(sec,curFecha
 function aplicarBorrador(sec,f,d){const b=borradorGet(sec,f);const marca=sec==="entreno"?d.regE:d.regH;
   if(!b||(marca&&marca>=b.ts)){if(b)borradorDel(sec,f);$("#"+(sec==="entreno"?"e":"h")+"-borr").hidden=true;return false}
   secGroups(sec).forEach(g=>{if(g.dataset.key in b.form)setChips(g,b.form[g.dataset.key])});
-  if(sec==="entreno"){grupos=b.grupos||[]}
+  if(sec==="entreno"){grupos=b.grupos||[];seg=b.seg||{}}
   else{setSueno(b.sueno??7);$("#f-nota").value=b.nota||"";$$("#hoy-acc .chips[data-acc]").forEach(g=>{if(g.dataset.acc in (b.acciones||{}))setChips(g,b.acciones[g.dataset.acc])})}
   dirty[sec]=true;hoyDirty=true;$("#"+(sec==="entreno"?"e":"h")+"-borr").hidden=false;return true}
 $("#v-hoy").addEventListener("click",e=>{const b=e.target.closest("[data-descartar]");if(!b)return;const sec=b.dataset.descartar;borradorDel(sec,curFecha);loadDia(curFecha);toast("Cambios descartados")});
 // Detecta cambios en cada apartado (después de que los manejadores actualizan el estado).
-["entreno","habitos"].forEach(sec=>{const el=$("#hoy-"+sec);const h=e=>{if(e.target.closest("[data-descartar],#btn-guardar-"+sec))return;
+["entreno","habitos"].forEach(sec=>{const el=$("#hoy-"+sec);const h=e=>{if(e.target.closest("[data-descartar],#btn-guardar-"+sec+",#seg-pick,#seg-elegir"))return;
   const t=e.type==="click"?e.target.closest("[data-ser],#sueno-menos,#sueno-mas"):e.target;if(!t)return;setTimeout(()=>marcarCambio(sec),0)};
   el.addEventListener("chipchange",h);el.addEventListener("input",h);el.addEventListener("click",h)});
 // ---- Validación en línea ----
@@ -1294,7 +1413,7 @@ function renderSemana(reload){
   if(semTab==="resumen")renderResumen();else if(semTab==="plan"){renderPlan();aplicarWiz("plan")}else{renderCierre();aplicarWiz("cierre")}}
 $("#sem-seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;semTab=b.dataset.v;pasos.plan=pasos.cierre=1;renderSemana(false);window.scrollTo(0,0)});
 // Etapa 3: en el celular, Planificar (3 pasos) y Cierre (4 pasos) se recorren de a un paso. En pantallas anchas se ve todo junto.
-const WIZ={plan:{cont:"#sem-plan",tit:["Modo y restricciones","Calendario y series","Compromisos y guardar"]},cierre:{cont:"#sem-cierre",tit:["¿Cómo me fue?","¿Por qué no cumplí?","¿Funcionaron mis acciones?","Decisiones"]}};
+const WIZ={plan:{cont:"#sem-plan",tit:["Lo que pide el programa","Restricciones, días y hora","Compromisos y guardar"]},cierre:{cont:"#sem-cierre",tit:["¿Cómo me fue?","¿Por qué no cumplí?","¿Funcionaron mis acciones?","Decisiones"]}};
 const pasos={plan:1,cierre:1},mqWiz=window.matchMedia("(max-width: 899px)");
 function aplicarWiz(k){const W=WIZ[k],cont=$(W.cont),on=mqWiz.matches,n=W.tit.length,p=Math.min(pasos[k],n);cont.classList.toggle("wizon",on);
   cont.querySelectorAll("[data-paso]").forEach(el=>el.classList.toggle("pasoon",+el.dataset.paso===p));
@@ -1307,21 +1426,45 @@ mqWiz.addEventListener?mqWiz.addEventListener("change",()=>{aplicarWiz("plan");a
 // ---- Esta semana: qué me toca y cómo voy ----
 function renderResumen(){const m=curSemana,s=semDraft,t=today(),met=metasSemana(m,s.modo)||{},st=weekStats(m),real=st.seriesG||{};
   $("#res-meso").innerHTML=`<span><b>${esc(mesoTxt(m))}.</b> Modo ${esc(s.modo)}${s.guardado?"":" (plan sugerido, sin guardar: revísalo en Planificar)"}.</span>`;
-  $("#res-dias").innerHTML=weekDays(m).map(f=>{const r=s.plan[f]||"descanso",pg=planGruposDia(s,f),d=dias[f],tr=d&&d.entreno==="si";
-    const n=tr?seriesDe(d).reduce((a,x)=>a+(x.rir||[]).filter(efectiva).length,0):0;
-    const est=tr?pill("ok","Hecho · "+n+" series"):r==="descanso"?pill("na","Descanso"):f<t?pill("bad",d&&d.entreno?"No entrenaste":"Sin registro"):f===t?pill("info","Hoy"):pill("na","Pendiente");
-    const det=tr&&seriesDe(d).length?seriesDe(d).map(x=>x.g+" "+(x.rir||[]).length).join(" · "):pg.map(x=>x.g+" "+x.series).join(" · ");
-    const hab=f<=t?(d&&regH(d)?'<span class="note">Hábitos ✓</span>':'<span class="note" style="color:var(--warn)">Hábitos pendientes</span>'):"";
-    return `<div class="dayrow${f===t?" today":""}" data-dia="${f}" role="button" tabindex="0"><div class="t"><b>${DN[di(f)]} ${shortDate(f)} · ${esc(r==="descanso"?"Descanso":r)}</b>${det?`<span class="note">${esc(det)}</span>`:""}${hab}</div>${est}</div>`}).join("");
+  // Semana en 7 tarjetas: qué toca cada día y cómo va. Al tocar una se ve el detalle debajo.
+  const wd=weekDays(m);if(!resSel||!wd.includes(resSel))resSel=wd.includes(t)?t:wd[0];
+  $("#res-dias").innerHTML=wd.map(f=>{const e=estadoDia(s,f,t),sel=f===resSel;
+    return `<button type="button" role="listitem" class="dtile ${e.cls}${f===t?" hoy":""}${sel?" sel":""}" data-dsel="${f}" aria-pressed="${sel}" aria-label="${DNL[di(f)]} ${shortDate(f)}: ${esc(e.txt)}">
+      <span class="dn">${DN[di(f)]}</span><span class="dd">${+f.slice(8)}</span>
+      <span class="dr">${esc(e.rut)}</span><span class="ds mono">${e.series||"&nbsp;"}</span><span class="di" aria-hidden="true">${e.ico}</span></button>`}).join("");
+  renderResDet(s,resSel,t);
   const libres=weekDays(m).filter(f=>f>=t&&!(dias[f]&&dias[f].entreno));
   const gs=GRUPOS.filter(g=>met[g]||real[g]).concat(Object.keys(real).filter(g=>!GRUPOS.includes(g)));
   $("#res-series").innerHTML=gs.length?gs.map(g=>{const mt=met[g]||0,rl=real[g]||0,pend=libres.reduce((a,f)=>a+planGruposDia(s,f).filter(x=>x.g===g).reduce((b,x)=>b+x.series,0),0);
     let es,tx;if(!mt){es="na";tx="Sin meta"}else if(rl>=mt){es="ok";tx="Cumplido"}else if(weekPhase(m)==="futura"){es="na";tx="Por empezar"}else if(rl+pend>=mt){es="ok";tx=`Faltan ${mt-rl} · en el plan`}else{es=weekPhase(m)==="pasada"?"bad":"warn";tx=`Faltan ${mt-rl}`+(weekPhase(m)==="pasada"?"":` · el plan cubre ${pend}`)}
     return `<div class="prog"><div class="row sb"><span>${esc(g)}${FOCOS.includes(g)?' <span class="note">· foco</span>':""}${MESO.reps[g]?` <span class="note">· ${esc(MESO.reps[g])} reps</span>`:""}</span><span class="mono">${rl} / ${mt||"–"}</span></div><div class="bar"><i style="width:${mt?Math.min(100,rl/mt*100):0}%;background:${COL[es]}"></i></div>${pill(es,tx)}</div>`}).join(""):'<p class="note">Sin metas de series para esta semana.</p>';
   const tm=sumV(met),tr_=sumV(real);$("#res-series-pill").innerHTML=tm?pill(tr_>=tm?"ok":"info",tr_+" de "+tm):"";
+  const pos=mesoPos(m);$("#res-rir").innerHTML=pos?`<span>RIR objetivo: <b>${esc(rirSem(pos))}</b></span><span class="note">${st.rirN?"Promedio anotado: "+fmt(st.rirProm,1):"RIR opcional: aún no anotas RIR esta semana"}</span>`:"";
   renderProg()}
-$("#res-dias").addEventListener("click",e=>{const r=e.target.closest("[data-dia]");if(r)goDia(r.dataset.dia)});
-$("#res-dias").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=e.target.closest("[data-dia]");if(r)goDia(r.dataset.dia)});
+// Estado de un día para la tarjeta de la semana.
+let resSel=null;
+function estadoDia(s,f,t){const r=s.plan[f]||"descanso",pg=planGruposDia(s,f),d=dias[f],tr=d&&d.entreno==="si";
+  const hechas=tr?seriesDe(d).reduce((a,x)=>a+(x.rir||[]).filter(efectiva).length,0):0,plan=pg.reduce((a,x)=>a+x.series,0);
+  const ab=x=>(ABR[x]||x).replace(".",""),rut=r==="descanso"?"Desc.":ab(r);
+  if(tr)return{cls:"ok",ico:"✓",rut:d.rutina?ab(d.rutina):rut,series:hechas+" s",txt:"hecho, "+hechas+" series"};
+  if(r==="descanso")return{cls:"na",ico:"",rut,series:"",txt:"descanso"};
+  if(f<t)return{cls:"bad",ico:"✗",rut,series:plan+" s",txt:d&&d.entreno?"no entrenaste":"sin registro"};
+  return{cls:"pend",ico:"",rut,series:plan+" s",txt:(f===t?"hoy, ":"")+"toca "+r+", "+plan+" series"}}
+function renderResDet(s,f,t){const r=s.plan[f]||"descanso",pg=planGruposDia(s,f),d=dias[f],tr=d&&d.entreno==="si",e=estadoDia(s,f,t);
+  const real={};if(tr)seriesDe(d).forEach(x=>real[x.g]=(real[x.g]||0)+(x.rir||[]).filter(efectiva).length);
+  const gs=[...new Set(pg.map(x=>x.g).concat(Object.keys(real)))];
+  const filas=gs.map(g=>{const pl=(pg.find(x=>x.g===g)||{}).series||0,rl=real[g];
+    return `<div class="row sb gl"><span>${esc(g)}</span><span class="mono">${tr?(rl||0)+(pl?" / "+pl:""):pl} series</span></div>`}).join("");
+  const hab=f<=t?(d&&regH(d)?pill("ok","Hábitos ✓"):pill("warn","Hábitos pendientes")):"";
+  const hr=r!=="descanso"&&(s.horas||{})[f]?" · "+esc(s.horas[f]):"";
+  const tit=`${DNL[di(f)][0].toUpperCase()+DNL[di(f)].slice(1)} ${shortDate(f)} · ${esc(r==="descanso"?"Descanso":r)}${hr}`;
+  const btn=f>t?"":`<button class="btn ghost small" data-dia="${f}">${tr||d&&d.entreno?"Ver o editar día":"Registrar este día"}</button>`;
+  $("#res-det").innerHTML=`<div class="row sb"><b>${tit}</b>${pill(e.cls==="pend"?"na":e.cls,e.txt[0].toUpperCase()+e.txt.slice(1))}</div>
+    ${filas?`<div class="stack tight">${tr&&pg.length?'<span class="note">Hecho / planificado</span>':""}${filas}</div>`:`<p class="note">${r==="descanso"?"Día de descanso.":"Sin grupos planificados."}</p>`}
+    <div class="row sb">${hab}${btn}</div>`}
+$("#res-dias").addEventListener("click",e=>{const b=e.target.closest("[data-dsel]");if(!b)return;resSel=b.dataset.dsel;
+  $$("#res-dias .dtile").forEach(x=>{const on=x===b;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on)});renderResDet(semDraft,resSel,today())});
+$("#res-det").addEventListener("click",e=>{const b=e.target.closest("[data-dia]");if(b)goDia(b.dataset.dia)});
 $("#sem-prev").addEventListener("click",()=>semNav(-7));$("#sem-next").addEventListener("click",()=>semNav(7));
 function semNav(n){if(semDirty){preguntarSalir(()=>semNav(n));return}pasos.plan=pasos.cierre=1;curSemana=addDays(curSemana,n);semDirty=false;semDraft=null;calSel=null;renderSemana(true)}
 // Diálogo dentro de la página (el navegador instalado no siempre muestra confirm()).
@@ -1367,32 +1510,34 @@ function renderRestr(){const s=semDraft,imp=impactos(s);restrDiasChips();
     if(af.includes("entreno")){const cf=dd.filter(f=>s.plan[f]&&s.plan[f]!=="descanso");parts.push(cf.length?`<span class="pill s-warn">Choca con ${cf.map(f=>esc(s.plan[f])+" el "+DN[di(f)]).join(" y ")}</span>`:`<span class="pill s-ok">Entreno: sin choque</span>`)}
     if(af.includes("sueno"))parts.push(`<span class="pill s-warn">Sueño: ${dd.length} noche(s) en riesgo</span>`);
     if(af.includes("comida"))parts.push(`<span class="pill s-warn">Comida: ${dd.length} día(s) en riesgo</span>`);
-    return `<div class="listitem"><div class="t stack tight"><span><b>${esc(r.texto)}</b> <span class="note">· ${esc(r.tipo)} · ${esc(dl)}</span></span><div class="row">${parts.join("")||'<span class="note">Sin impacto marcado</span>'}</div></div><button class="btn ghost small" data-del-restr="${i}">Quitar</button></div>`}).join(""):'<p class="note">Sin restricciones anotadas.</p>'}
+    return `<div class="listitem"><div class="t stack tight"><span><b>${esc(r.texto)}</b> <span class="note">· ${esc(r.tipo)} · ${esc(dl)}${r.hora?" · "+esc(r.hora):""}</span></span><div class="row">${parts.join("")||'<span class="note">Sin impacto marcado</span>'}</div></div><button class="btn ghost small" data-del-restr="${i}">Quitar</button></div>`}).join(""):'<p class="note">Sin restricciones anotadas.</p>'}
 $("#restr-list").addEventListener("click",e=>{const b=e.target.closest("[data-del-restr]");if(b){semDraft.restricciones.splice(+b.dataset.delRestr,1);touch();renderPlan()}});
 $("#restr-add").addEventListener("click",()=>{const t=$("#restr-texto").value.trim();const dd=getChips($("#restr-dias")),af=getChips($("#restr-afecta"));
   if(!t){toast("Escribe qué pasa");return}if(!dd.length){toast("Elige al menos un día");return}if(!af.length){toast("Marca a qué le pega");return}
-  semDraft.restricciones.push({texto:t.slice(0,100),tipo:$("#restr-tipo").value,dias:dd,afecta:af});
-  $("#restr-texto").value="";setChips($("#restr-afecta"),[]);$("#restr-form").open=false;touch();renderPlan();
+  const hora=$("#restr-hora").value.trim().slice(0,30);
+  semDraft.restricciones.push({texto:t.slice(0,100),tipo:$("#restr-tipo").value,dias:dd,afecta:af,...(hora?{hora}:{})});
+  $("#restr-texto").value="";$("#restr-hora").value="";setChips($("#restr-afecta"),[]);$("#restr-form").open=false;touch();renderPlan();
   const imp=impactos(semDraft);toast(imp.conf.length?"Ojo: choca con un entreno. Míralo en el calendario":"Restricción agregada")});
 
 function renderCal(){const s=semDraft,imp=impactos(s),t=today();
   $("#sem-cal").innerHTML=weekDays(curSemana).map(f=>{const r=s.plan[f]||"descanso",d=dias[f],rs=imp.porDia[f]||[],cf=imp.conf.some(x=>x.f===f);
     const dot=d?(d.entreno==="si"?"ok":(r!=="descanso"&&d.entreno==="no")?"bad":"reg"):"";
-    return `<button class="day${f===t?" today":""}${cf?" conf":""}" data-f="${f}" aria-pressed="${calSel===f}"><span class="dn">${DN[di(f)]}</span><span class="dd">${pd(f).getDate()}</span><span class="dt${r!=="descanso"?" on":""}">${esc(ABR[r]||r)}</span>${rs.length?'<span class="rtag">⚠ Restr.</span>':'<span class="rtag">&nbsp;</span>'}<span class="dot ${dot}"></span></button>`}).join("");
-  if(calSel&&s.plan[calSel]!=null){const rs=imp.porDia[calSel]||[],r=s.plan[calSel],pg=planGruposDia(s,calSel);
-    const gr=r==="descanso"?"":`<span class="lbl">Grupos y series de ese día</span><div class="chips" id="cal-grupos">${chipsHTML(GRUPOS.map(g=>[g,g]),pg.map(x=>x.g))}</div>`+
-      (pg.length?pg.map((x,i)=>`<div class="serie"><span style="flex:1">${esc(x.g)}</span><div class="stepper"><button class="btn ghost small" data-pser="${i}" data-d="-1" aria-label="Menos series">−</button><output class="mono" style="font-size:16px;min-width:34px">${x.series}</output><button class="btn ghost small" data-pser="${i}" data-d="1" aria-label="Más series">+</button></div></div>`).join("")+`<span class="note">Total del día: ${pg.reduce((a,x)=>a+x.series,0)} series.</span>`:'<span class="note">Marca los grupos que vas a entrenar ese día.</span>');
-    $("#cal-editor").innerHTML=`<div class="inset"><span class="lbl">${esc(DNL[di(calSel)]+" "+shortDate(calSel))}: ¿qué entrenas?</span><div class="chips" id="cal-chips" data-single data-req>${chipsHTML([...RUT_KEYS.map(k=>[k,k]),["Otro","Otro (a mano)"],["descanso","Descanso"]],r)}</div>${gr}${rs.length?'<span class="note">Restricciones de este día: '+rs.map(r=>esc(r.texto)).join(", ")+'</span>':""}</div>`}
+    return `<button class="day${f===t?" today":""}${cf?" conf":""}" data-f="${f}" aria-pressed="${calSel===f}"><span class="dn">${DN[di(f)]}</span><span class="dd">${pd(f).getDate()}</span><span class="dt${r!=="descanso"?" on":""}">${esc(ABR[r]||r)}</span>${r!=="descanso"&&(s.horas||{})[f]?`<span class="rtag">${esc(s.horas[f])}</span>`:""}${rs.length?'<span class="rtag">⚠ Restr.</span>':'<span class="rtag">&nbsp;</span>'}<span class="dot ${dot}"></span></button>`}).join("");
+  if(calSel&&s.plan[calSel]!=null){const rs=imp.porDia[calSel]||[],r=s.plan[calSel],pg=planGruposDia(s,calSel),on=r!=="descanso",hora=(s.horas||{})[calSel]||"";
+    const gr=on?(pg.length?`<span class="lbl">Lo que toca ese día (${esc(r)}) <span class="note">· lo fija el programa</span></span>`+pg.map(x=>`<div class="row sb gl"><span>${esc(x.g)}</span><span class="mono">${x.series} series</span></div>`).join("")+`<span class="note">Total del día: ${pg.reduce((a,x)=>a+x.series,0)} series.</span>`:'<span class="note">Sin series del programa para este día.</span>'):"";
+    $("#cal-editor").innerHTML=`<div class="inset stack tight"><span class="lbl">${esc(DNL[di(calSel)]+" "+shortDate(calSel))}</span><div class="chips" id="cal-chips" data-single data-req>${chipsHTML([["entreno","Entreno"],["descanso","Descanso"]],on?"entreno":"descanso")}</div>
+      ${on?`<div class="field"><label for="cal-hora">Hora de entreno <span class="note">(opcional)</span></label><input type="time" id="cal-hora" value="${esc(hora)}" style="max-width:160px"></div>`:""}${gr}${rs.length?'<span class="note">Restricciones de este día: '+rs.map(x=>esc(x.texto)+(x.hora?" ("+esc(x.hora)+")":"")).join(", ")+'</span>':""}</div>`}
   else $("#cal-editor").innerHTML="";
   $("#cal-conf").innerHTML=imp.conf.map(x=>`<div class="banner warn"><span>El ${esc(DNL[di(x.f)])} planificaste <b>${esc(s.plan[x.f])}</b> y tienes "${esc(x.r.texto)}". Muévelo a un día libre o márcalo descanso.</span></div>`).join("")}
 $("#sem-cal").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;calSel=calSel===b.dataset.f?null:b.dataset.f;renderCal()});
 function calCambio(){touch();renderCal();renderSeriesPlan();renderComp();renderProg();renderRestr()}
-$("#cal-editor").addEventListener("chipchange",e=>{if(!calSel)return;const s=semDraft;
-  if(e.target.id==="cal-chips"){s.plan[calSel]=getChips(e.target);delete s.planG[calSel];calCambio();return}
-  if(e.target.id==="cal-grupos"){const sel=getChips(e.target);const pg=clone(planGruposDia(s,calSel)).filter(x=>sel.includes(x.g));
-    sel.forEach(g=>{if(!pg.some(x=>x.g===g))pg.push({g,series:3})});s.planG[calSel]=pg;calCambio()}});
-$("#cal-editor").addEventListener("click",e=>{const b=e.target.closest("[data-pser]");if(!b||!calSel)return;const s=semDraft;const pg=clone(planGruposDia(s,calSel));const x=pg[+b.dataset.pser];if(!x)return;
-  x.series=Math.max(1,Math.min(15,x.series+Number(b.dataset.d)));s.planG[calSel]=pg;calCambio()});
+// Al cambiar los días, las rutinas se asignan en orden (Empuje A, Tracción A, Empuje B, Tracción B…) y las series
+// del programa se vuelven a repartir solas (se limpian los ajustes manuales de esta semana).
+function asignarRutinas(s){const fs=weekDays(curSemana).filter(f=>s.plan[f]&&s.plan[f]!=="descanso");fs.forEach((f,i)=>s.plan[f]=RUT_KEYS[i%RUT_KEYS.length]);s.planG={}}
+$("#cal-editor").addEventListener("chipchange",e=>{if(!calSel||e.target.id!=="cal-chips")return;const s=semDraft,v=getChips(e.target);
+  s.plan[calSel]=v==="entreno"?"Empuje A":"descanso";if(v!=="entreno"&&s.horas)delete s.horas[calSel];asignarRutinas(s);calCambio()});
+$("#cal-editor").addEventListener("change",e=>{if(e.target.id!=="cal-hora"||!calSel)return;const s=semDraft;s.horas=s.horas||{};
+  if(e.target.value)s.horas[calSel]=e.target.value;else delete s.horas[calSel];calCambio()});
 function renderSeriesPlan(){const s=semDraft,ps=planSeries(s),st=weekStats(curSemana),real=st.seriesG||{},met=metasSemana(curSemana,s.modo)||{};
   $("#sem-meso").textContent=mesoTxt(curSemana)+".";
   const gs=GRUPOS.filter(g=>met[g]||ps[g]||real[g]).concat(Object.keys({...ps,...real}).filter(g=>!GRUPOS.includes(g)));
@@ -1413,7 +1558,7 @@ function renderSemAcc(){const acts=accActivas(curSemana);$("#sem-acc-card").hidd
   $("#sem-acc").innerHTML=acts.map(a=>{const ev=evalAcc(a,curSemana);return `<div class="listitem"><div class="t stack tight"><b>${esc(a.accion)}</b><span class="note">${esc(IND[a.indicador].l)}: antes ${fmtInd(a.indicador,a.base)} · meta ${fmtInd(a.indicador,a.meta)} · semana ${ev.semana} de ${a.plazo}</span></div>${ev.adh!=null?pill(stat(ev.adh*100,80,1,30),"Aplicada "+Math.round(ev.adh*100)+"%"):pill("na","Sin marcar")}</div>`}).join("")}
 
 $("#btn-copiar").addEventListener("click",()=>{const p=semanas[addDays(curSemana,-7)];if(!p)return;const ps=semDoc(addDays(curSemana,-7));
-  semDraft.modo=ps.modo;semDraft.plan={};semDraft.planG={};Object.keys(ps.plan).forEach(f=>semDraft.plan[addDays(f,7)]=ps.plan[f]);Object.keys(ps.planG||{}).forEach(f=>semDraft.planG[addDays(f,7)]=clone(ps.planG[f]));semDraft.compromisos={...ps.compromisos};touch();renderPlan();toast("Copiado: modo, calendario y compromisos")});
+  semDraft.modo=ps.modo;semDraft.plan={};semDraft.planG={};Object.keys(ps.plan).forEach(f=>semDraft.plan[addDays(f,7)]=ps.plan[f]);Object.keys(ps.planG||{}).forEach(f=>semDraft.planG[addDays(f,7)]=clone(ps.planG[f]));semDraft.horas={};Object.keys(ps.horas||{}).forEach(f=>semDraft.horas[addDays(f,7)]=ps.horas[f]);semDraft.compromisos={...ps.compromisos};touch();renderPlan();toast("Copiado: modo, calendario y compromisos")});
 async function saveSemana(msg){if(!db){toast("Sin conexión con la base de datos");return false}
   const doc=clone(semDraft);delete doc.guardado;doc.compromisos={...compOf(semDraft)};doc.ts=new Date().toISOString();
   setSync("guardando");
@@ -1538,7 +1683,7 @@ $("#btn-ia").addEventListener("click",async()=>{
 function evoWeeks(n){const end=monday(today());const keys=Object.keys(dias).concat(Object.keys(semanas)).filter(k=>k<=addDays(end,6)).sort();
   if(!keys.length)return[];const first=monday(keys[0]);const ws=[];for(let i=n-1;i>=0;i--){const w=addDays(end,-7*i);if(w>=first)ws.push(w)}return ws}
 function renderEvo(){const ws=evoWeeks(evoN);setChips($("#evo-n"),evoN);setChips($("#evo-foco"),evoFoco);
-  if(!ws.length){["#evo-kpis","#ch-ppc","#ch-entr","#ch-foco","#ch-series","#evo-grupo","#evo-rir","#ch-creatina","#ch-sueno","#ch-comida","#ch-peso","#evo-heat","#evo-pareto","#evo-tabla"].forEach(id=>$(id).innerHTML="");
+  if(!ws.length){["#evo-kpis","#ch-ppc","#ch-entr","#ch-foco","#ch-series","#evo-grupo","#evo-rir","#ch-creatina","#ch-sueno","#ch-comida","#ch-peso","#evo-heat","#evo-pareto","#evo-tabla"].forEach(id=>$(id).innerHTML="");renderDatos([]);
     $("#evo-rango").textContent="Todavía no hay datos. Empieza registrando en Hoy: aquí verás tu evolución.";$("#evo-pract").innerHTML=practicasHTML();$("#evo-peso-txt").textContent="";return}
   // Promedios solo con semanas cerradas: la semana en curso se ve en los gráficos, marcada como "en curso".
   const wsC=ws.filter(w=>w<monday(today())),enCurso=wsC.length<ws.length;
@@ -1550,6 +1695,7 @@ function renderEvo(){const ws=evoWeeks(evoN);setChips($("#evo-n"),evoN);setChips
     if(a!=null&&b!=null){const x=(a-b)*I.dir;d=x>I.tol/4?`<span class="trend-up">▲ ${fmt(Math.abs(a-b),I.dec||1)} vs antes</span>`:x<-I.tol/4?`<span class="trend-down">▼ ${fmt(Math.abs(a-b),I.dec||1)} vs antes</span>`:'<span class="trend-eq">= igual que antes</span>'}else d='<span class="note">Sin período anterior</span>';
     return `<div class="kpi"><span class="m">${esc(l)}</span><span class="v">${fmtInd(k,a==null?null:(I.dec?a:Math.round(a*10)/10))}</span><span class="m">${d}</span></div>`}).join("");
   const plans=k=>ws.map(w=>{const s=semanas[w];return s?compOf(s)[k]:null});
+  renderDatos(ws);
   $("#ch-ppc").innerHTML=chartWeeks(ws,ws.map(w=>val("ppc",w)),{max:100,meta:80,tol:20,suf:"%",label:"PPC por semana"});
   $("#ch-entr").innerHTML=chartWeeks(ws,ws.map(w=>val("entrenos",w)),{plans:plans("entrenos"),max:7,label:"Entrenamientos por semana"});
   $("#ch-foco").innerHTML=chartWeeks(ws,ws.map(w=>val(evoFoco,w)),{plans:plans(evoFoco),max:7,label:"Sesiones de foco"});
@@ -1588,8 +1734,30 @@ function renderEvo(){const ws=evoWeeks(evoN);setChips($("#evo-n"),evoN);setChips
 $("#evo-n").addEventListener("chipchange",()=>{evoN=getChips($("#evo-n"));renderEvo()});
 // Sub-pestañas de Progreso y Programa: solo muestran u ocultan tarjetas; no cambian ningún cálculo.
 const SUB={evo:"resumen",lp:"plan"};
-function aplicarSub(k){const v=SUB[k],sec=k==="evo"?"#v-evo":"#v-plan";
-  $$(sec+" [data-sub]").forEach(c=>c.hidden=c.dataset.sub!==v);
+// Progreso separa el Panel (gráficos e indicadores) de los Datos (registros tal cual, en tablas tipo planilla).
+let evoModo="panel",datSel="entrenos";try{evoModo=localStorage.getItem("bitacora:sub:evomodo")==="datos"?"datos":"panel";const d=localStorage.getItem("bitacora:sub:dat");if(["entrenos","habitos","semanas","seguimiento"].includes(d))datSel=d}catch(e){}
+$("#evo-modo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;evoModo=b.dataset.v;try{localStorage.setItem("bitacora:sub:evomodo",evoModo)}catch(e){}aplicarSub("evo")});
+$("#dat-seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;datSel=b.dataset.v;try{localStorage.setItem("bitacora:sub:dat",datSel)}catch(e){}aplicarSub("evo")});
+const siNo=v=>v===true?"Sí":v===false?"No":"–";
+function renderDatos(ws){const desde=ws.length?ws[0]:"0000",hasta=ws.length?addDays(ws[ws.length-1],6):"9999";
+  const fs=Object.keys(dias).filter(f=>f>=desde&&f<=hasta).sort().reverse();
+  const fila=(f,cells)=>`<tr class="click" data-dia="${f}"><td class="n">${DN[di(f)]} ${shortDate(f)}</td>${cells.map(c=>`<td>${c}</td>`).join("")}</tr>`;
+  const ent=fs.filter(f=>dias[f].entreno);
+  $("#dat-e").innerHTML=`<thead><tr><th>Fecha</th><th>Entrenó</th><th>Rutina</th><th>Grupos (series)</th><th>Series</th><th>Efectivas</th><th>RIR prom.</th><th>Intensidad</th></tr></thead><tbody>${ent.map(f=>{const d=dias[f],g=seriesDe(d),rr=g.flatMap(x=>x.rir||[]).filter(v=>v!=null);
+    return fila(f,[{si:"Sí",no:"No",descanso:"Descanso"}[d.entreno]||esc(d.entreno),esc(d.rutina||"–"),g.length?g.map(x=>esc(x.g)+" "+(x.rir||[]).length).join(", "):"–",'<span class="mono">'+(g.length?g.reduce((a,x)=>a+(x.rir||[]).length,0):"–")+"</span>",'<span class="mono">'+(g.length?g.reduce((a,x)=>a+(x.rir||[]).filter(efectiva).length,0):"–")+"</span>",'<span class="mono">'+(rr.length?fmt(avg(rr),1):"–")+"</span>",d.intensidad??"–"])}).join("")}</tbody>`;
+  $("#dat-e-txt").textContent=ent.length?ent.length+" día(s) en el período. Toca una fila para abrir ese día.":"Sin entrenos registrados en el período.";
+  const hab=fs.filter(f=>regH(dias[f]));
+  $("#dat-h").innerHTML=`<thead><tr><th>Fecha</th><th>Sueño</th><th>Creatina</th><th>Sol</th><th>Comió bien</th><th>Estrés</th><th>Nota</th></tr></thead><tbody>${hab.map(f=>{const d=dias[f];
+    return fila(f,['<span class="mono">'+(d.sueno!=null?fmt(d.sueno,1)+" h":"–")+"</span>",siNo(d.creatina),siNo(d.sol),siNo(d.comioBien),d.estres??"–",esc(d.nota||"")])}).join("")}</tbody>`;
+  $("#dat-h-txt").textContent=hab.length?hab.length+" día(s) en el período. Toca una fila para abrir ese día.":"Sin hábitos registrados en el período.";
+  const seg=[];fs.forEach(f=>{const d=dias[f];(d.seguimiento||[]).forEach(x=>seg.push({f,...x}));seriesDe(d).forEach(x=>{if(x.ej&&x.reps)seg.push({f,ej:x.ej,g:x.g,kg:x.kg||0,reps:x.reps})})});
+  $("#dat-s").innerHTML=`<thead><tr><th>Fecha</th><th>Ejercicio</th><th>Grupo</th><th>Carga</th><th>Reps</th><th>1RM est.</th></tr></thead><tbody>${seg.map(x=>fila(x.f,[esc(x.ej),esc(x.g||"–"),'<span class="mono">'+(x.kg>0?fmt(x.kg,1)+" kg":"Peso corporal")+"</span>",'<span class="mono">'+x.reps+"</span>",'<span class="mono">'+(x.kg>0?fmt(x.kg*(1+x.reps/30),1):"–")+"</span>"])).join("")}</tbody>`;
+  $("#dat-s-txt").textContent=seg.length?seg.length+" registro(s) en el período.":"Sin ejercicios anotados en el período. Se anotan en Hoy › Entreno › Seguimiento."}
+["#dat-e","#dat-h","#dat-s"].forEach(id=>$(id).addEventListener("click",e=>{const r=e.target.closest("tr[data-dia]");if(r)goDia(r.dataset.dia)}));
+function aplicarSub(k){const v=SUB[k],sec=k==="evo"?"#v-evo":"#v-plan",datos=k==="evo"&&evoModo==="datos";
+  $$(sec+" [data-sub]").forEach(c=>c.hidden=datos||c.dataset.sub!==v);
+  if(k==="evo"){$("#evo-seg").hidden=datos;$("#dat-seg").hidden=!datos;$$("#v-evo [data-dat]").forEach(c=>c.hidden=!datos||c.dataset.dat!==datSel);
+    $$("#evo-modo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===evoModo?"true":"false"));$$("#dat-seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===datSel?"true":"false"))}
   $$("#"+k+"-seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v?"true":"false"))}
 ["evo","lp"].forEach(k=>{try{const g=localStorage.getItem("bitacora:sub:"+k);if(g&&$(`#${k}-seg button[data-v="${g}"]`))SUB[k]=g}catch(e){}
   aplicarSub(k);
@@ -1601,9 +1769,9 @@ const AYUDA={
   efectivas:"Series efectivas: las que terminaste con RIR 0 a 3. RIR son las repeticiones que te quedaron en reserva antes del fallo (0 = al fallo). Son las que cuentan para la meta del bloque.",
   cnc:"CNC (causa de no cumplimiento): la razón principal por la que un compromiso no se cumplió. Juntarlas semana a semana muestra qué se repite.",
   pdca:"PDCA (planificar, hacer, verificar, actuar): pruebas una acción concreta con un indicador y una meta durante unas semanas. Si funciona, queda como práctica probada.",
-  "1rm":"1RM estimado: el peso máximo que levantarías una vez, calculado como carga × (1 + reps/30) con la 1.ª serie del mismo ejercicio. En ejercicios con peso corporal se comparan las repeticiones.",
+  "1rm":"1RM estimado: el peso máximo que levantarías una vez, calculado como carga × (1 + reps/30) con lo que anotas en Seguimiento de ejercicios. En ejercicios con peso corporal se comparan las repeticiones.",
   tendencia:"Peso de tendencia: un promedio suavizado de tus pesajes, que filtra las subidas y bajadas de agua y comida para ver hacia dónde vas.",
-  meso:"Bloque (mesociclo): 5 semanas de trabajo, 4 de carga con más series y menos RIR cada semana, y 1 de descarga con la mitad de las series."};
+  meso:"Bloque (mesociclo): 5 semanas de trabajo, 4 de carga con más series y menos RIR cada semana, y 1 de descarga con la mitad de las series. La evidencia apoya bloques de 4 a 6 semanas con una descarga al final."};
 document.addEventListener("click",e=>{const b=e.target.closest(".q[data-ayuda]");if(!b)return;e.preventDefault();e.stopPropagation();
   const ancla=b.closest(".row,.step")||b.closest("h2,h3"),sig=ancla.nextElementSibling;
   if(sig&&sig.classList.contains("ayuda")){sig.hidden=!sig.hidden;b.setAttribute("aria-expanded",sig.hidden?"false":"true");return}
@@ -1612,11 +1780,12 @@ $("#evo-foco").addEventListener("chipchange",()=>{evoFoco=getChips($("#evo-foco"
 $("#evo-grupo").addEventListener("chipchange",()=>{evoGrupo=getChips($("#evo-grupo"));renderEvo()});
 $("#evo-tabla").addEventListener("click",e=>{const r=e.target.closest("tr[data-w]");if(r)goSemana(r.dataset.w,"cierre")});
 // Progreso de fuerza: 1RM estimado = carga × (1 + reps/30), siempre comparando el mismo ejercicio.
-function renderFuerza(){const reg={};Object.keys(dias).sort().forEach(f=>seriesDe(dias[f]).forEach(x=>{if(!x.ej||!x.reps)return;const k=x.ej.trim().toLowerCase();(reg[k]=reg[k]||{n:x.ej.trim(),g:x.g,p:[]}).p.push({f,kg:x.kg||0,reps:x.reps})}));
+function renderFuerza(){const reg={};const add=(f,ej,g,kg,reps)=>{const k=ej.trim().toLowerCase();(reg[k]=reg[k]||{n:ej.trim(),g:g||"",p:[]}).p.push({f,kg:kg||0,reps})};
+  Object.keys(dias).sort().forEach(f=>{const d=dias[f];seriesDe(d).forEach(x=>{if(x.ej&&x.reps)add(f,x.ej,x.g,x.kg,x.reps)});(d.seguimiento||[]).forEach(x=>{if(x.ej&&x.reps)add(f,x.ej,x.g,x.kg,x.reps)})});
   const e1=p=>p.kg>0?p.kg*(1+p.reps/30):null,txt=p=>(p.kg>0?fmt(p.kg,1)+" kg × ":"")+p.reps+" reps",items=Object.values(reg);
   $("#evo-fuerza").innerHTML=items.length?`<div class="tablewrap"><table><thead><tr><th>Ejercicio</th><th>Primera vez</th><th>Última vez</th><th>Cambio</th></tr></thead><tbody>${items.map(it=>{const a=it.p[0],b=it.p[it.p.length-1];
     let ch="–";if(it.p.length>1){if(e1(a)&&e1(b)){const d=(e1(b)/e1(a)-1)*100;ch=`<span class="${d>0.5?"trend-up":d<-0.5?"trend-down":"trend-eq"}">${d>0?"+":""}${fmt(d,1)}% 1RM est.</span>`}else{const d=b.reps-a.reps;ch=`<span class="${d>0?"trend-up":d<0?"trend-down":"trend-eq"}">${d>0?"+":""}${d} reps</span>`}}
-    return `<tr><td><b>${esc(it.n)}</b><div class="note">${esc(it.g)} · ${it.p.length} registro(s)</div></td><td class="n">${txt(a)}<div class="note">${shortDate(a.f)}${e1(a)?" · 1RM "+fmt(e1(a),1):""}</div></td><td class="n">${txt(b)}<div class="note">${shortDate(b.f)}${e1(b)?" · 1RM "+fmt(e1(b),1):""}</div></td><td>${ch}</td></tr>`}).join("")}</tbody></table></div>`:'<p class="note">Aparece cuando anotes el ejercicio y la carga × reps de la 1.ª serie en Hoy › Entreno.</p>'}
+    return `<tr><td><b>${esc(it.n)}</b><div class="note">${esc(it.g)} · ${it.p.length} registro(s)</div></td><td class="n">${txt(a)}<div class="note">${shortDate(a.f)}${e1(a)?" · 1RM "+fmt(e1(a),1):""}</div></td><td class="n">${txt(b)}<div class="note">${shortDate(b.f)}${e1(b)?" · 1RM "+fmt(e1(b),1):""}</div></td><td>${ch}</td></tr>`}).join("")}</tbody></table></div>`:'<p class="note">Aparece cuando anotes carga y repeticiones de un ejercicio en Hoy › Entreno › Seguimiento.</p>'}
 function practicasHTML(){const all=Object.values(acciones).sort((a,b)=>a.inicio<b.inicio?1:-1);if(!all.length)return'<p class="note">Aquí quedarán las acciones de mejora que pruebes y su resultado: buenas prácticas, parciales y sin éxito.</p>';
   return["buena","en_prueba","parcial","sin_exito"].map(est=>{const l=all.filter(a=>a.estado===est);if(!l.length)return"";const E=ESTADOS[est];
     return `<div class="stack tight"><div>${pill(E[0],E[1]+" ("+l.length+")")}</div>${l.map(a=>{const r=a.resultado;return `<div class="listitem"><div class="t stack tight"><b>${esc(a.accion)}</b><span class="note">${esc(a.problema||"")}</span><span class="note">${esc(IND[a.indicador].l)}: ${fmtInd(a.indicador,a.base)} → ${r?fmtInd(a.indicador,r.valor):"en curso"} (meta ${fmtInd(a.indicador,a.meta)})${r&&r.adherencia!=null?" · aplicada "+Math.round(r.adherencia*100)+"%":""} · desde ${shortDate(a.inicio)}</span></div></div>`}).join("")}</div>`}).join("")}
@@ -1650,10 +1819,10 @@ function paretoHTML(items){const tot=items.reduce((a,b)=>a+b[1],0);let acc=0;con
   return h+'</tbody></table></div><p class="note">Las causas que suman hasta cerca del 80% son las que más pesan: ataca primero esas con una acción.</p>'}
 
 // ================= RUTINA =================
-function renderRutina(){const L=MESO.nombres.length,pos=mesoPos(monday(today()));
+function renderRutina(){const L=MESO.nombres.length,pos=mesoPos(monday(today()));if(!$("#rut-meso"))return;
   $("#rut-meso-txt").textContent="Hoy: "+mesoTxt(monday(today()))+".";
   $("#rut-meso").innerHTML=`<thead><tr><th>Grupo</th>${MESO.nombres.map((n,i)=>`<th${pos&&pos.i===i?' style="color:var(--accent)"':""}>${i<4?"S"+(i+1):"Desc."}</th>`).join("")}<th>Reps</th></tr></thead><tbody>${Object.entries(MESO.metas).map(([g,a])=>`<tr><td>${esc(g)}${FOCOS.includes(g)?' <span class="note">· foco</span>':""}</td>${a.map(v=>`<td class="n">${v}</td>`).join("")}<td class="n">${esc(MESO.reps[g]||"")}</td></tr>`).join("")}<tr><td><b>RIR objetivo</b></td>${MESO.rir.map((r,i)=>`<td class="n">${esc(i===3?"0-1/1":r)}</td>`).join("")}<td></td></tr></tbody>`;
-  $("#rut-menu").innerHTML=Object.entries(EJERCICIOS).map(([g,E])=>`<div class="listitem"><div class="t stack tight"><b>${esc(g)}</b><span>${E.op.map(esc).join(" · ")}</span>${E.cuidado?`<span class="note">${esc(E.cuidado)}</span>`:""}</div></div>`).join("")}
+  if($("#rut-menu"))$("#rut-menu").innerHTML=Object.entries(EJERCICIOS).map(([g,E])=>`<div class="listitem"><div class="t stack tight"><b>${esc(g)}</b><span>${E.op.map(esc).join(" · ")}</span>${E.cuidado?`<span class="note">${esc(E.cuidado)}</span>`:""}</div></div>`).join("")}
 
 // ================= PLAN (largo plazo) =================
 const MESO_L=()=>MESO.nombres.length;
@@ -1670,24 +1839,35 @@ function resumenTxt(r){const ps=[];if(!r.reg)return"Sin registros en la app.";
   ps.push(`Entrenamientos: <b>${r.ent}</b>${r.pl?" de "+r.pl+" planificados":""}`);
   if(r.fz)ps.push(`Fuerza: <span class="${r.fz.pct>0.5?"trend-up":r.fz.pct<-0.5?"trend-down":"trend-eq"}">${r.fz.pct>0?"+":""}${fmt(r.fz.pct,1)}%</span> en ${r.fz.n} ejercicio(s)`);
   return ps.join(" · ")}
-function renderLargo(){const t=today(),pos=mesoPos(monday(t)),cur=pos?pos.meso:0,L=MESO_L();let out="";
-  BLOQUES_PREVIOS.forEach(B=>{const fin=B.fin,first=Object.keys(dias).concat(Object.keys(semanas)).filter(k=>k<=fin).sort()[0];
-    out+=`<div class="blk"><div class="row sb"><b>${esc(B.nombre)}</b>${pill("na","Terminado")}</div><span class="note">${first?shortDate(monday(first))+" – ":"Hasta el "}${shortDate(fin)}. ${esc(B.desc)}</span><span class="note">${first?resumenTxt(bloqueResumen(monday(first),fin)):"Sin registros en la app."}</span></div>`});
-  for(let n=1;n<=Math.max(cur,1)+1;n++){const ini=mesoIni(n),fin=addDays(ini,7*L-1),rev=addDays(ini,27);
-    const est=fin<t?"pasado":ini>t?"futuro":"actual";
-    const head=`<div class="row sb"><b>Mesociclo ${n} · ${shortDate(ini)} – ${shortDate(fin)}</b>${est==="actual"?pill("info","En curso · "+MESO.nombres[pos.i]):est==="pasado"?pill("ok","Terminado"):pill("na","Próximo")}</div>`;
-    if(est==="futuro"&&n>1){out+=`<div class="blk fut">${head}<span class="note">Se define en la revisión del ${shortDate(addDays(mesoIni(n-1),27))}, al terminar la semana 4 del bloque anterior:</span><ul class="note" style="margin:0;padding-left:18px">${REGLA_SIGUIENTE.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><span class="note">Mientras no se decida, la app repite las series del bloque actual.</span></div>`;continue}
-    const rows=MESO.nombres.map((nm,i)=>{const w=addDays(ini,7*i),s=semanas[w],met=metasSemana(w,s?s.modo:"progresar")||{},st=weekStats(w),p=w<=monday(t)?ppcOf(w):null,now=pos&&pos.meso===n&&pos.i===i;
-      const fm=FOCOS.map(g=>met[g]||0).join("/"),fr=w>monday(t)?"–":FOCOS.map(g=>(st.seriesG||{})[g]||0).join("/");
-      return `<tr class="click" data-w="${w}"${now?' style="background:var(--accent-soft)"':""}><td class="n">${i<4?"S"+(i+1):"Desc."}<div class="note">${shortDate(w)}</div></td><td class="n">${esc(i===3?"0-1/1":MESO.rir[i])}</td><td class="n">${fm}</td><td class="n">${fr}</td><td class="n">${p?Math.round(p.pct*100)+"%":"–"}</td></tr>`}).join("");
-    out+=`<div class="blk${est==="actual"?" cur":""}${est==="futuro"?" fut":""}">${head}${est!=="futuro"?`<span class="note">${resumenTxt(bloqueResumen(ini,fin))}</span>`:'<span class="note">Primer bloque del plan por grupo muscular.</span>'}
-      <div class="tablewrap"><table><thead><tr><th>Sem.</th><th>RIR</th><th>Meta</th><th>Hecho</th><th>PPC</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <span class="note">Meta y hecho: series efectivas de pecho superior / hombro lateral / abdomen. Revisión del bloque: domingo ${shortDate(rev)}.</span></div>`}
-  $("#lp-bloques").innerHTML=out;
+// Programa: bloques en tarjetas (anterior, en curso y próximos). Al tocar uno se ven sus semanas y series por grupo.
+let lpSel=null;
+function renderLargo(){const t=today(),pos=mesoPos(monday(t)),cur=pos?pos.meso:0,L=MESO_L();
+  const items=BLOQUES_PREVIOS.map((B,k)=>({id:"p"+k,prev:B}));const nMax=Math.max(BLOQUES.length,cur);for(let n=1;n<=nMax;n++)items.push({id:"b"+n,n});
+  items.forEach(it=>{if(it.prev){it.fin=it.prev.fin;it.est="pasado";return}it.ini=mesoIni(it.n);it.fin=addDays(it.ini,7*L-1);it.est=it.fin<t?"pasado":it.ini>t?"futuro":"actual"});
+  if(!lpSel||!items.some(x=>x.id===lpSel))lpSel=(items.find(x=>x.est==="actual")||items.find(x=>x.est==="futuro")||items[items.length-1]).id;
+  $("#lp-bloques").innerHTML=items.map(it=>{const B=it.prev?{nombre:it.prev.nombre.replace(/^Bloque 0 · /,""),objetivo:""}:bloqueN(it.n),num=it.prev?"0":it.n;
+    const st=it.est==="actual"?pill("info","En curso"):it.est==="pasado"?pill("ok","Terminado"):pill("na","Próximo");
+    return `<button type="button" role="listitem" class="blkcard ${it.est}${it.id===lpSel?" sel":""}" data-blk="${it.id}" aria-pressed="${it.id===lpSel}">
+      <span class="bn">Bloque ${num}</span><b>${esc(B.nombre)}</b><span class="note">${it.prev?"Hasta el "+shortDate(it.fin):shortDate(it.ini)+" – "+shortDate(it.fin)}</span>${st}</button>`}).join("");
+  renderLpDet(items.find(x=>x.id===lpSel),pos);
   $("#lp-ciencia").innerHTML=CIENCIA.map(([v,hz,pl,src])=>`<div class="listitem"><div class="t stack tight"><b>${esc(v)}</b><span>${esc(hz)}</span><span class="note"><b>En el plan:</b> ${esc(pl)} · ${esc(src)}</span></div></div>`).join("");
-  $("#lp-senales").innerHTML=`<thead><tr><th>Si pasa esto</th><th>Haz esto</th></tr></thead><tbody>${SENALES.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody>`;
-  renderRutina()}
-$("#lp-bloques").addEventListener("click",e=>{const r=e.target.closest("tr[data-w]");if(r)goSemana(r.dataset.w,"resumen")});
+  $("#lp-senales").innerHTML=`<thead><tr><th>Si pasa esto</th><th>Haz esto</th></tr></thead><tbody>${SENALES.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody>`}
+function renderLpDet(it,pos){const t=today(),L=MESO_L();if(!it){$("#lp-det").innerHTML="";return}
+  if(it.prev){const first=Object.keys(dias).concat(Object.keys(semanas)).filter(k=>k<=it.fin).sort()[0];
+    $("#lp-det").innerHTML=`<div class="blk"><b>${esc(it.prev.nombre)}</b><span class="note">${esc(it.prev.desc)}</span><span class="note">${first?resumenTxt(bloqueResumen(monday(first),it.fin)):"Sin registros en la app."}</span></div>`;return}
+  const B=bloqueN(it.n),n=it.n,p0={meso:n};
+  const sem=MESO.nombres.map((nm,i)=>{const w=addDays(it.ini,7*i),s=semanas[w],now=pos&&pos.meso===n&&pos.i===i,met=metasIdx(i,s?s.modo:"progresar",n),st=weekStats(w),pp=w<=monday(t)?ppcOf(w):null,hecho=w>monday(t)?null:(st.series||0);
+    return `<tr class="click${now?" now":""}" data-w="${w}"><td class="n">${i<4?"S"+(i+1):"Desc."}<div class="note">${shortDate(w)}</div></td><td class="n">${esc(rirCorto(rirSem({meso:n,i})))}</td><td class="n">${sumV(met)}</td><td class="n">${hecho==null?"–":hecho}</td><td class="n">${pp?Math.round(pp.pct*100)+"%":"–"}</td></tr>`}).join("");
+  const grupos=Object.keys(MESO.metas).map(g=>`<tr><td>${esc(g)}${FOCOS.includes(g)?' <span class="note">· foco</span>':""}</td>${MESO.nombres.map((x,i)=>`<td class="n${pos&&pos.meso===n&&pos.i===i?" now":""}">${metasIdx(i,"progresar",n)[g]||0}</td>`).join("")}<td class="n">${esc(MESO.reps[g]||"")}</td></tr>`).join("");
+  const resumen=it.est==="futuro"?`<span class="note">Empieza el ${shortDate(it.ini)}. Revisión al terminar la semana 4 (${shortDate(addDays(it.ini,27))}): si algo duele o el rendimiento baja dos sesiones seguidas, se repite el bloque anterior.</span>`:`<span class="note">${resumenTxt(bloqueResumen(it.ini,it.fin))}</span>`;
+  $("#lp-det").innerHTML=`<div class="blk${it.est==="actual"?" cur":""}"><div class="row sb"><b>Bloque ${n} · ${esc(B.nombre)}</b><span class="note">${shortDate(it.ini)} – ${shortDate(it.fin)}</span></div>
+    <span>${esc(B.objetivo)}</span>${resumen}
+    <h4>Semanas <span class="note">· toca una para abrirla</span></h4>
+    <div class="tablewrap"><table><thead><tr><th>Sem.</th><th>RIR</th><th>Series meta</th><th>Hechas</th><th>PPC</th></tr></thead><tbody>${sem}</tbody></table></div>
+    <h4>Series por grupo cada semana</h4>
+    <div class="tablewrap"><table><thead><tr><th>Grupo</th>${MESO.nombres.map((x,i)=>`<th>${i<4?"S"+(i+1):"Desc."}</th>`).join("")}<th>Reps</th></tr></thead><tbody>${grupos}</tbody></table></div></div>`}
+$("#lp-bloques").addEventListener("click",e=>{const b=e.target.closest("[data-blk]");if(!b)return;lpSel=b.dataset.blk;renderLargo()});
+$("#lp-det").addEventListener("click",e=>{const r=e.target.closest("tr[data-w]");if(r)goSemana(r.dataset.w,"resumen")});
 
 // ================= AJUSTES =================
 function renderCfg(){$("#cfg-fase").value=cfg.fase;$("#cfg-inicio").value=cfg.inicio;$("#cfg-min").value=cfg.min;$("#cfg-max").value=cfg.max;$("#cfg-sueno").value=cfg.sueno;$("#cfg-meso").value=cfg.mesoInicio||MESO.inicio;$("#cfg-perfil").value=cfg.perfil||"";
@@ -1695,13 +1875,14 @@ function renderCfg(){$("#cfg-fase").value=cfg.fase;$("#cfg-inicio").value=cfg.in
 $("#btn-guardar-cfg").addEventListener("click",async()=>{if(!db){toast("Sin conexión con la base de datos");return}
   const n=id=>parseFloat(String($(id).value).replace(",","."));const c={fase:$("#cfg-fase").value,inicio:$("#cfg-inicio").value||cfg.inicio,min:n("#cfg-min"),max:n("#cfg-max"),sueno:n("#cfg-sueno"),mesoInicio:$("#cfg-meso").value?monday($("#cfg-meso").value):(cfg.mesoInicio||MESO.inicio),perfil:$("#cfg-perfil").value.trim().slice(0,600)};
   if([c.min,c.max,c.sueno].some(isNaN)||c.min>c.max){toast("Revisa los números de la fase");return}
-  try{await db.doc("config/actual").set(c);cfg=c;renderCfg();toast("Fase guardada")}catch(e){toast("No se pudo guardar")}});
+  const c2={...cfg,...c};try{await db.doc("config/actual").set(c2);cfg=c2;renderCfg();toast("Fase guardada")}catch(e){toast("No se pudo guardar")}});
 function save(filename,data){const blob=new Blob([data],{type:filename.endsWith(".csv")?"text/csv;charset=utf-8":"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
-$("#btn-csv").addEventListener("click",()=>{const cols=["fecha","entreno","rutina","grupos","series","rirProm","foco","intensidad","sueno","creatina","comioBien","razonComida","estres","nota","musculos","volumen","durmioBien"];
+$("#btn-csv").addEventListener("click",()=>{const cols=["fecha","entreno","rutina","grupos","series","rirProm","foco","intensidad","sueno","creatina","sol","comioBien","razonComida","estres","nota","seguimiento","musculos","volumen","durmioBien"];
   const q=v=>{const s=Array.isArray(v)?v.join("|"):v==null?"":String(v);return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
   const cell=(d,c)=>{const g=seriesDe(d);if(c==="grupos")return g.map(x=>x.g+":"+x.rir.length+" (RIR "+x.rir.map(r=>r==null?"?":r).join("-")+")"+(x.ej?" "+x.ej+(x.reps?" "+(x.kg||0)+"kg x "+x.reps:""):"")).join("|");
+    if(c==="seguimiento")return(d.seguimiento||[]).map(x=>x.ej+" "+(x.kg||0)+"kg x "+x.reps).join("|");
     if(c==="series")return g.length?g.reduce((a,x)=>a+x.rir.length,0):"";if(c==="rirProm"){const r=g.flatMap(x=>x.rir).filter(v=>v!=null);return r.length?Math.round(avg(r)*10)/10:""}return d[c]};
   const rows=Object.keys(dias).sort().map(f=>cols.map(c=>q(cell(dias[f],c))).join(","));save("bitacora-registros-"+today()+".csv",[cols.join(",")].concat(rows).join("\n"))});
 $("#btn-json").addEventListener("click",()=>save("bitacora-completa-"+today()+".json",JSON.stringify({config:cfg,dias,semanas,acciones},null,2)));
