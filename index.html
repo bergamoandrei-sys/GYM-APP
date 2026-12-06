@@ -668,7 +668,7 @@ svg.chart text{font-family:inherit;font-size:11px}
       <h2 id="h-titulo" class="sec-t">Día</h2>
       <div class="banner warn" id="h-borr" hidden><span>Día sin guardar: tus cambios quedan como borrador en este teléfono hasta que presiones Guardar día.</span><button type="button" class="btn ghost small" data-descartar="habitos">Descartar</button></div>
       <div class="card">
-        <div class="field"><label for="f-peso">Peso en ayunas (kg) <span class="note">· al menos 3 veces por semana</span></label><input type="number" id="f-peso" inputmode="decimal" step="0.1" min="30" max="250" placeholder="Ej.: 92,4" style="max-width:160px"></div>
+        <div class="field"><label for="f-peso">Peso en ayunas (kg) <span class="note">· al menos 3 veces por semana</span></label><input type="text" id="f-peso" inputmode="decimal" step="0.1" min="30" max="250" placeholder="Ej.: 92,4" style="max-width:160px"></div>
         <p class="note" id="peso-sem"></p>
       </div>
       <div class="card">
@@ -840,7 +840,7 @@ svg.chart text{font-family:inherit;font-size:11px}
         <p id="c-resumen"></p>
         <div class="tablewrap"><table id="c-score"></table></div>
         <p class="note">"Antes" es tu promedio de las 4 semanas anteriores. La flecha dice si mejoraste o empeoraste respecto a cómo venías.</p>
-        <div class="field"><label for="c-peso">Peso de la semana (en ayunas)</label><span class="note" id="c-peso-txt"></span><input type="number" id="c-peso" inputmode="decimal" step="0.1" min="40" max="200" placeholder="97,0" style="max-width:160px"></div>
+        <div class="field"><label for="c-peso">Peso de la semana (en ayunas)</label><span class="note" id="c-peso-txt"></span><input type="text" id="c-peso" inputmode="decimal" step="0.1" min="40" max="200" placeholder="97,0" style="max-width:160px"></div>
       </div>
 
       <div data-paso="1" class="card ci-comp">
@@ -874,7 +874,7 @@ svg.chart text{font-family:inherit;font-size:11px}
           <div class="field"><label for="af-accion">Acción concreta (qué harás, cuándo)</label><input type="text" id="af-accion" maxlength="140" placeholder="Ej.: celular fuera del dormitorio a las 23:30"></div>
           <div class="field"><label for="af-ind">Indicador para saber si funciona</label><select id="af-ind"></select><span class="note" id="af-base"></span></div>
           <div class="grid2">
-            <div class="field"><label for="af-meta">Meta</label><input type="number" id="af-meta" step="0.5" inputmode="decimal"></div>
+            <div class="field"><label for="af-meta">Meta</label><input type="text" id="af-meta" step="0.5" inputmode="decimal"></div>
             <div class="field"><span class="lbl">Plazo</span><div class="chips" id="af-plazo" data-single data-req data-num>
               <button class="chip" data-v="1">1 sem</button><button class="chip" data-v="2" aria-pressed="true">2 sem</button><button class="chip" data-v="3">3 sem</button><button class="chip" data-v="4">4 sem</button></div></div>
           </div>
@@ -948,16 +948,16 @@ svg.chart text{font-family:inherit;font-size:11px}
       <div class="grid2">
         <div class="field"><label for="cfg-fase">Fase</label><select id="cfg-fase"><option value="volumen">Volumen ligero</option><option value="mantenimiento">Mantenimiento</option><option value="definicion">Definición</option></select></div>
         <div class="field"><label for="cfg-inicio">Inicio de la fase</label><input type="date" id="cfg-inicio"></div>
-        <div class="field"><label for="cfg-min">Cambio de peso mín. (kg/mes)</label><input type="number" id="cfg-min" step="0.1" inputmode="decimal"></div>
-        <div class="field"><label for="cfg-max">Cambio de peso máx. (kg/mes)</label><input type="number" id="cfg-max" step="0.1" inputmode="decimal"></div>
-        <div class="field"><label for="cfg-sueno">Meta de sueño (h)</label><input type="number" id="cfg-sueno" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="cfg-min">Cambio de peso mín. (kg/mes)</label><input type="text" id="cfg-min" step="0.1" inputmode="decimal"></div>
+        <div class="field"><label for="cfg-max">Cambio de peso máx. (kg/mes)</label><input type="text" id="cfg-max" step="0.1" inputmode="decimal"></div>
+        <div class="field"><label for="cfg-sueno">Meta de sueño (h)</label><input type="text" id="cfg-sueno" step="0.5" inputmode="decimal"></div>
         <div class="field"><label for="cfg-meso">Inicio del mesociclo (lunes de la semana 1)</label><input type="date" id="cfg-meso"></div>
         <div class="field"><label for="cfg-def">Inicio del déficit</label><input type="date" id="cfg-def"></div>
         <div class="field"><label for="cfg-est">Estatura (cm)</label><input type="number" id="cfg-est" step="1" inputmode="numeric" min="120" max="230"></div>
-        <div class="field"><label for="cfg-pmin">Pérdida mín. (kg/semana)</label><input type="number" id="cfg-pmin" step="0.05" inputmode="decimal"></div>
-        <div class="field"><label for="cfg-pmax">Pérdida máx. (kg/semana)</label><input type="number" id="cfg-pmax" step="0.05" inputmode="decimal"></div>
+        <div class="field"><label for="cfg-pmin">Pérdida mín. (kg/semana)</label><input type="text" id="cfg-pmin" step="0.05" inputmode="decimal"></div>
+        <div class="field"><label for="cfg-pmax">Pérdida máx. (kg/semana)</label><input type="text" id="cfg-pmax" step="0.05" inputmode="decimal"></div>
         <div class="field"><label for="cfg-ntipo">Norte de la fase</label><select id="cfg-ntipo"><option value="grasa">% de grasa</option><option value="cintura">Cintura (cm)</option><option value="peso">Peso (kg)</option></select></div>
-        <div class="field"><label for="cfg-nmeta">Meta del norte</label><input type="number" id="cfg-nmeta" step="0.1" inputmode="decimal" placeholder="Ej.: 18"></div>
+        <div class="field"><label for="cfg-nmeta">Meta del norte</label><input type="text" id="cfg-nmeta" step="0.1" inputmode="decimal" placeholder="Ej.: 18"></div>
         <div class="field"><label for="cfg-nfecha">Fecha meta</label><input type="date" id="cfg-nfecha"></div>
       </div>
       <div class="field"><label for="cfg-perfil">Perfil para la IA (opcional)</label><textarea id="cfg-perfil" maxlength="600" placeholder="Ej.: 23 años, 1,93 m, 97 kg, 6 años entrenando, sin pierna por hernia operada. Objetivo: hombros, pecho superior y abdomen."></textarea><span class="note">Se guarda con tus datos, no en el código.</span></div>
@@ -1569,7 +1569,7 @@ async function comprimirFoto(file){const bmp=await createImageBitmap(file),k=Mat
   const cv=document.createElement("canvas");cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
   return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("No se pudo procesar la imagen")),"image/jpeg",0.8))}
 function renderMedHoy(){const f=curFecha,d=dias[f]||{},md=d.medidas||{},m=monday(f),ms=medidasSemana(m),fs=fotosSemana(m)||{},fd=d.fotos||{};
-  $("#med-campos").innerHTML=MEDIDAS.map(([k,l])=>`<div class="field"><label for="med-${k}">${esc(l)} <span class="note">cm</span></label><input type="number" id="med-${k}" data-med="${k}" inputmode="decimal" step="0.1" min="20" max="200" value="${md[k]??""}"></div>`).join("");
+  $("#med-campos").innerHTML=MEDIDAS.map(([k,l])=>`<div class="field"><label for="med-${k}">${esc(l)} <span class="note">cm</span></label><input type="text" id="med-${k}" data-med="${k}" inputmode="decimal" step="0.1" min="20" max="200" value="${md[k]??""}"></div>`).join("");
   const nf=FOTOS_TIPOS.filter(([k])=>fs[k]).length;
   $("#med-estado").textContent=(ms?"Medidas ✓":"Medidas pendientes")+" · fotos "+nf+"/3";$("#hoy-med").classList.toggle("on",!!ms&&nf===3);
   const api=fotosAPI();
@@ -1626,7 +1626,7 @@ function renderSeg(){const L=segLista(),cont=$("#e-seg");if(!cont)return;
   const todos=[...CLASICOS.map(c=>c[0]),...L.filter(e=>!segGrupo(e))];$("#seg-chips").innerHTML=chipsHTML(todos.map(e=>[e,e]),L);
   cont.innerHTML=L.length?L.map((ej,i)=>{const u=ultimoSeg(ej,curFecha),v=seg[ej]||{};
     return `<div class="segrow"><div class="row sb"><b>${esc(ej)}</b><span class="note">${u?"La última vez ("+shortDate(u.f)+"): "+(u.kg>0?fmt(u.kg,u.kg%1?1:0)+" kg × ":"")+u.reps+" reps":"Primera vez"}</span></div>
-      <div class="grid2"><div class="field"><label for="sg-kg-${i}">Carga (kg, 0 = peso corporal)</label><input type="number" id="sg-kg-${i}" data-sg="${i}:kg" inputmode="decimal" step="0.5" min="0" value="${v.kg??""}"></div>
+      <div class="grid2"><div class="field"><label for="sg-kg-${i}">Carga (kg, 0 = peso corporal)</label><input type="text" id="sg-kg-${i}" data-sg="${i}:kg" inputmode="decimal" step="0.5" min="0" value="${v.kg??""}"></div>
       <div class="field"><label for="sg-rp-${i}">Repeticiones (mejor serie)</label><input type="number" id="sg-rp-${i}" data-sg="${i}:reps" inputmode="numeric" step="1" min="1" value="${v.reps??""}"></div></div></div>`}).join("")
     :'<p class="note">Elige tus ejercicios clave: uno de empuje, uno de tracción y la elevación lateral para seguir su progreso.</p>'}
 $("#e-seg").addEventListener("input",e=>{const k=e.target.dataset.sg;if(!k)return;const [i,c]=k.split(":"),ej=segLista()[+i];if(!ej)return;
@@ -1743,7 +1743,7 @@ function loadDia(f){curFecha=f;hoyDirty=false;$("#f-fecha").value=f;$("#f-fecha"
   seg={};(d.seguimiento||[]).forEach(x=>seg[x.ej]={kg:x.kg,reps:x.reps});
   grupos=Array.isArray(d.grupos)?normGrupos(clone(d.grupos)):legacyGrupos(d);renderGrupos();
   setSueno(d.sueno??7);$("#f-nota").value=d.nota??"";$("#f-no-com").value=d.causaNoCom??"";$("#f-ses-com").value=d.comentario??"";
-  $("#f-cardio-min").value=d.cardioMin??"";$("#f-pasos").value=d.pasos??"";$("#f-peso").value=d.peso??"";
+  $("#f-cardio-min").value=d.cardioMin??"";$("#f-pasos").value=d.pasos??"";$("#f-peso").value=d.peso!=null?String(d.peso).replace(".",","):"";
   const t=today();$("#hoy-titulo").textContent=(f===t?"Hoy, ":f===addDays(t,-1)?"Ayer, ":"")+DNL[di(f)]+" "+shortDate(f);
   const s=semanas[monday(f)],r=s&&s.plan?s.plan[f]:null,pg=planGruposDia(s,f);
   const segs=$$("#hoy-seg button");segs[0].textContent="Entreno"+(regE(d)?" ✓":"");segs[1].textContent="Hábitos"+(regH(d)?" ✓":"");
