@@ -557,6 +557,7 @@ svg.chart.corr text{font-size:22px}
 /* F6: restos visuales */
 .lpw{border-left:0;box-shadow:inset 3px 0 0 var(--line)}
 .q,.ayuda{display:none!important}
+.kfis{display:grid;grid-template-columns:150px auto minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:6px 0}.kfis b{font-size:28px;font-weight:600}.kfis .note{grid-column:1 / -1}
 /* Navegación */
 nav.tabs{background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(12px);backdrop-filter:saturate(1.6) blur(12px)}
 .tab{font-size:11px;font-weight:500}
@@ -1073,7 +1074,7 @@ const IND_PILAR={suenoProm:"Sueño",noches:"Sueño",comida:"Comida",entrenos:"En
 const ESTADOS={en_prueba:["info","En prueba"],buena:["ok","Buena práctica"],parcial:["warn","Parcial"],sin_exito:["bad","Sin éxito"]};
 const DEF_CFG={fase:"volumen",inicio:"2026-11-30",min:0.5,max:1,sueno:7,mesoInicio:"2026-11-30",estatura:193,deficitInicio:"2026-12-06",perdMin:0.25,perdMax:0.45,norte:{tipo:"grasa",meta:16,fecha:"2027-03-31",hito:{meta:18,fecha:"2027-01-31"}}};
 // Medidas corporales (cm) que se anotan cada semana.
-const MEDIDAS=[["cintura","Cintura"],["abdomen","Abdomen (ombligo)"],["pecho","Pecho"],["cuello","Cuello"],["brazo","Brazo"]];
+const MEDIDAS=[["cintura","Cintura"],["abdomen","Abdomen (ombligo)"],["pecho","Pecho"],["hombros","Hombros (contorno)"],["cuello","Cuello"],["brazo","Brazo"]];
 const FOTOS_TIPOS=[["frente","Frente"],["lado","Lado"],["espalda","Espalda"]];
 
 // ---------- Plan de hipertrofia por grupo muscular (anexo 09, sección 4) ----------
@@ -1916,6 +1917,7 @@ function renderRevision(){const el=$("#sem-rev"),m=curSemana,s=semDraft,prev=s.r
   <div class="es-blk"><div class="step"><span class="n">1</span><h2>Cuerpo</h2></div>
     <p>Peso de la semana: <b class="mono">${pw!=null?fmt(pw,1)+" kg":"sin pesajes"}</b>${g!=null?` · grasa (Navy) <b class="mono">${fmt(g,1)} %</b>`:""}</p>
     <p>${esc(dg.tit)}.</p>
+    ${(()=>{const ser=serieCuerpo(),x=ser.find(z=>z.w===m),f=ffmiDe(x),r=ratioHC(md);return f||r?`<p>${f?`FFMI <b class="mono">${fmt(f.norm,1)}</b>`:""}${f&&r?" · ":""}${r?`hombros/${r.base} <b class="mono">${fmt(r.v,2)}</b>`:""}</p>`:""})()}
     <p class="note">${md?"Medidas anotadas el "+shortDate(md.f)+".":"Sin medidas esta semana."} Se anotan en Hoy › Medidas y fotos (mide el abdomen dos veces y usa el promedio).</p>
     <button type="button" class="btn ghost small" id="rev-medir">Anotar medidas y fotos</button></div>
   <div class="es-blk"><div class="step"><span class="n">2</span><h2>Cómo fue</h2></div>
@@ -2407,9 +2409,9 @@ function renderPreguntas(){const el=$("#evo-preg");if(!el)return;try{
      <p class="note">Puntos: promedio de pesajes de cada semana. Línea: tendencia. Banda: tu rango de ${fmt(cfg.perdMin,2)} a ${fmt(cfg.perdMax,2)} kg por semana.</p>`}
   // 3. Cuerpo
   const md=ser.filter(x=>x.md),m0=md[0],ma=md[md.length-1];
-  const KM=[["abdomen","Abdomen"],["cintura","Cintura"],["pecho","Pecho"],["brazo","Brazo"],["cuello","Cuello"]];
+  const KM=[["abdomen","Abdomen"],["cintura","Cintura"],["hombros","Hombros"],["pecho","Pecho"],["brazo","Brazo"],["cuello","Cuello"]];
   const h3=m0?`<table class="dat"><thead><tr><th>Medida</th><th>${shortDate(m0.w)}</th><th>${shortDate(ma.w)}</th><th>Cambio</th></tr></thead><tbody>${KM.filter(([k])=>m0.md[k]!=null||ma.md[k]!=null).map(([k,l])=>{const a=m0.md[k],b=ma.md[k],d=a!=null&&b!=null?b-a:null;
-     return`<tr><td>${l}</td><td class="n">${a!=null?fmt(a,1):"–"}</td><td class="n">${b!=null?fmt(b,1):"–"}</td><td class="n" style="color:${d==null||d===0?"var(--muted)":d<0?"var(--ok)":"var(--warn)"}">${d==null?"–":(d>0?"+":"")+fmt(d,1)}</td></tr>`}).join("")}</tbody></table>`:'<p class="note">Aún sin medidas. Se anotan en Hoy › Medidas y fotos.</p>';
+     return`<tr><td>${l}</td><td class="n">${a!=null?fmt(a,1):"–"}</td><td class="n">${b!=null?fmt(b,1):"–"}</td><td class="n" style="color:${d==null||d===0?"var(--muted)":(k==="hombros"||k==="brazo"||k==="pecho")?(d>0?"var(--ok)":"var(--muted)"):d<0?"var(--ok)":"var(--warn)"}">${d==null?"–":(d>0?"+":"")+fmt(d,1)}</td></tr>`}).join("")}</tbody></table>`:'<p class="note">Aún sin medidas. Se anotan en Hoy › Medidas y fotos.</p>';
   // 4. Fuerza
   const ej={};Object.keys(dias).sort().forEach(f=>(dias[f].seguimiento||[]).forEach(x=>{if(!x.ej||!x.reps)return;(ej[x.ej]=ej[x.ej]||[]).push({f,rm:(x.kg||0)*(1+x.reps/30),kg:x.kg,reps:x.reps})}));
   const h4=Object.keys(ej).length?Object.entries(ej).map(([n,a])=>{const f=a[0],l=a[a.length-1],d=f.rm?(l.rm-f.rm)/f.rm*100:0,ult=a.slice(-8),mn=Math.min(...ult.map(z=>z.rm)),mxv=Math.max(...ult.map(z=>z.rm)),sp=ult.map((z,i)=>`${(ult.length===1?50:i/(ult.length-1)*100).toFixed(1)},${(mxv===mn?10:18-(z.rm-mn)/(mxv-mn)*16).toFixed(1)}`).join(" ");
@@ -2421,7 +2423,7 @@ function renderPreguntas(){const el=$("#evo-preg");if(!el)return;try{
   const h5=`<div class="mrow note"><span></span>${W12.map((w,i)=>`<span style="text-align:center;font-size:11px">${i%3===0?shortDate(w):""}</span>`).join("")}</div>${filas}<p class="note">Cada cuadro es una semana; más oscuro, más días cumplidos. Cuadro vacío: sin datos.</p>`;
   el.innerHTML=`<div class="es-blk" style="border-top:0;padding-top:0"><h3>¿Voy a llegar al ${fmt(N.meta??16,0)} %?</h3>${h1}</div>
    <div class="es-blk"><h3>¿Bajo de peso al ritmo correcto?</h3>${h2}</div>
-   <div class="es-blk"><h3>¿Cómo cambia mi cuerpo?</h3><div class="tablewrap">${h3}</div><button type="button" class="btn ghost small" id="preg-fotos" style="align-self:flex-start">Comparar fotos</button></div>
+   <div class="es-blk"><h3>¿Cómo cambia mi cuerpo?</h3>${kpisFisico(ser)}<div class="tablewrap">${h3}</div><button type="button" class="btn ghost small" id="preg-fotos" style="align-self:flex-start">Comparar fotos</button></div>
    <div class="es-blk"><h3>¿Mantengo la fuerza?</h3>${h4}</div>
    <div class="es-blk"><h3>¿En qué hábito me caigo?</h3>${h5}</div>`;
   }catch(e){console.error(e);el.innerHTML='<p class="err">No se pudo armar esta vista. Tus datos están bien; revisa el detalle en Datos.</p>'}}
@@ -2433,6 +2435,14 @@ function renderFase(){const el=$("#fase-res");if(!el)return;const N=cfg.norte||{
    ${def?`<p>250 a 500 kcal bajo mantención al día, <b>tope 500</b>. Pérdida esperada: ${f(cfg.perdMin)} a ${f(cfg.perdMax)} kg por semana.</p>`:""}
    ${N.meta!=null&&N.fecha?`<p>Norte: <b>${fmt(N.meta,0)} ${N.tipo==="grasa"?"% de grasa (Navy)":N.tipo==="cintura"?"cm de cintura":"kg"}</b> al ${esc(fechaLarga(N.fecha))}${N.hito?` · hito ${fmt(N.hito.meta,0)} % al ${esc(fechaLarga(N.hito.fecha))}`:""}.</p>`:'<p class="note">Sin norte definido.</p>'}
    <p class="note">Ejercicios clave: ${esc((Array.isArray(cfg.seguimiento)&&cfg.seguimiento.length?cfg.seguimiento:["se eligen al registrar el entreno"]).join(", "))}.</p>`}
+// FFMI (índice de masa libre de grasa) y ratio hombros/cintura. Se calculan, no se guardan.
+function ffmiDe(x){if(!x||x.magra==null||!cfg.estatura)return null;const m=cfg.estatura/100,v=x.magra/(m*m);return{v:Math.round(v*10)/10,norm:Math.round((v+6.1*(1.8-m))*10)/10}}
+function ratioHC(md){if(!md||!md.hombros)return null;const c=md.cintura||md.abdomen;if(!c)return null;return{v:Math.round(md.hombros/c*100)/100,base:md.cintura?"cintura":"abdomen"}}
+function kpisFisico(ser){const fx=ser.filter(x=>ffmiDe(x)),rx=ser.filter(x=>ratioHC(x.md));
+  const f0=fx[0],fa=fx[fx.length-1],r0=rx[0],ra=rx[rx.length-1];
+  const ff=fa?`<div class="kfis"><span class="lbl">FFMI</span><b class="mono">${fmt(ffmiDe(fa).norm,1)}</b><span class="note">${fx.length>1?"desde "+fmt(ffmiDe(f0).norm,1)+" · ":""}masa magra ${fmt(fa.magra,1)} kg. En déficit la meta es que no baje: si baja, estás perdiendo músculo. Referencia: ~20 entrenado, 22-23 muy bueno, ~25 techo natural.</span></div>`:'<div class="kfis"><span class="lbl">FFMI</span><span class="note">Necesita peso, cuello y abdomen de la misma semana.</span></div>';
+  const rr=ra?`<div class="kfis"><span class="lbl">Hombros / ${ratioHC(ra.md).base}</span><b class="mono">${fmt(ratioHC(ra.md).v,2)}</b><span class="note">${rx.length>1?"desde "+fmt(ratioHC(r0.md).v,2)+" · ":""}${esc(ratioHC(ra.md).v>=1.6?"sobre el 1,6 de referencia estética.":"la referencia estética es ~1,6. Sube si la cintura baja y los hombros se mantienen o crecen.")}</span></div>`:'<div class="kfis"><span class="lbl">Hombros / cintura</span><span class="note">Anota el contorno de hombros en Hoy › Medidas (cinta en la parte más ancha de los hombros, brazos relajados).</span></div>';
+  return ff+rr}
 // Sub-pestañas de Progreso y Programa: solo muestran u ocultan tarjetas; no cambian ningún cálculo.
 const SUB={evo:"preguntas",lp:"plan"};
 // Progreso separa el Panel (gráficos e indicadores) de los Datos (registros tal cual, en tablas tipo planilla).
